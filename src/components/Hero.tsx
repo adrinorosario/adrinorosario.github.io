@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { HeroNeuralNet } from "./HeroNeuralNet";
+import { ThemeToggleNeuron } from "./ThemeToggleNeuron";
 
 interface HeroProps {
   onProjectsClick?: () => void;
@@ -27,6 +28,12 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
       <div className="hidden md:block absolute inset-0 pointer-events-none">
         <HeroNeuralNet />
       </div>
+
+      {/* Theme toggle neuron — sits on top of the network, top-right */}
+      <div className="absolute top-20 right-6 md:right-12 lg:right-16 z-20">
+        <ThemeToggleNeuron />
+      </div>
+
       {/* mobile fallback line */}
       <div className="md:hidden absolute left-0 right-0 top-1/2 h-px bg-border overflow-hidden">
         <div
@@ -37,17 +44,17 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 w-full">
         <div className="max-w-3xl">
-          <p className="font-mono text-[15px] font-semibold text-ink-secondary mb-6 tracking-widest">
+          <p className="font-mono text-[14px] md:text-[15px] font-semibold text-ink-secondary mb-6 tracking-[0.3em]">
             AI · SYSTEMS · ENGINEERING
           </p>
-          <h1 className="font-display text-2xl md:text-4xl lg:text-5xl font-extrabold leading-[1.05] tracking-tight text-ink mb-8">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-ink mb-8">
             Building intelligent
             <br />
             systems that
             <br />
             <span className="italic font-light">actually ship.</span>
           </h1>
-          <p className="text-lg md:text-xl text-ink-secondary max-w-xl mb-10 leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl text-ink-secondary max-w-xl mb-10 leading-[1.6]">
             Engineer working at the intersection of machine learning and
             high-performance systems. I care about latency, correctness, and
             writing the kind of code other people can read at 2am.
