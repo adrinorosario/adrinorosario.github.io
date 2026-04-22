@@ -1,5 +1,7 @@
 import { Cpu, Brain, Wrench, type LucideIcon } from "lucide-react";
 import { SectionLabel } from "./SectionLabel";
+import { TensorFlowAmbient } from "./ambient/TensorFlowAmbient";
+import { Reveal } from "./Reveal";
 
 interface Group {
   label: string;
@@ -26,14 +28,18 @@ const groups: Group[] = [
 ];
 
 export const SkillsBlock = () => (
-  <section className="py-24 md:py-32">
-    <div className="max-w-6xl mx-auto px-6 md:px-10">
-      <SectionLabel number="05">Stack</SectionLabel>
+  <section className="relative py-24 md:py-32 overflow-hidden">
+    <TensorFlowAmbient side="left" />
+    <TensorFlowAmbient side="right" />
+    <div className="relative max-w-6xl mx-auto px-6 md:px-10">
+      <Reveal variant="fade-up">
+        <SectionLabel number="05">Stack</SectionLabel>
+      </Reveal>
       <div className="grid md:grid-cols-3 gap-10 md:gap-14">
-        {groups.map((g) => {
+        {groups.map((g, gi) => {
           const Icon = g.icon;
           return (
-            <div key={g.label}>
+            <Reveal key={g.label} variant="feature-pyramid" delay={gi * 110}>
               <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-accent-ai/40">
                 <span className="inline-flex items-center justify-center w-10 h-10 border border-accent-ai/50 bg-accent-ai/5">
                   <Icon className="w-5 h-5 text-accent-ai" strokeWidth={2.25} />
@@ -55,7 +61,7 @@ export const SkillsBlock = () => (
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           );
         })}
       </div>
