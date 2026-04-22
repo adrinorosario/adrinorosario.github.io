@@ -8,7 +8,7 @@ interface Props {
   variant?: Variant;
   delay?: number;
   className?: string;
-  as?: "div" | "section" | "article";
+  as?: "div" | "section" | "article" | "li";
 }
 
 /**

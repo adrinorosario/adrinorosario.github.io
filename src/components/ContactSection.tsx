@@ -40,8 +40,7 @@ export const ContactSection = () => (
         {links.map((l, i) => {
           const Icon = l.icon;
           return (
-            <Reveal as="article" key={l.label} variant="token-stream" delay={i * 70}>
-              <li>
+            <Reveal as="li" key={l.label} variant="token-stream" delay={i * 70}>
               <a
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
@@ -56,7 +55,6 @@ export const ContactSection = () => (
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent-ai group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
               </a>
-              </li>
             </Reveal>
           );
         })}
