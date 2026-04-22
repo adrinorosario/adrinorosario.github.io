@@ -203,3 +203,26 @@
     }
   }
 }
+
+@layer utilities {
+  /* Hide native cursor when our custom detection cursor is active.
+     Only on devices with a fine pointer (set by DetectionCursor on mount). */
+  html.has-detection-cursor,
+  html.has-detection-cursor body,
+  html.has-detection-cursor a,
+  html.has-detection-cursor button,
+  html.has-detection-cursor [role="button"],
+  html.has-detection-cursor input,
+  html.has-detection-cursor textarea,
+  html.has-detection-cursor select {
+    cursor: none;
+  }
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    html.has-detection-cursor,
+    html.has-detection-cursor body,
+    html.has-detection-cursor a,
+    html.has-detection-cursor button {
+      cursor: auto;
+    }
+  }
+}
