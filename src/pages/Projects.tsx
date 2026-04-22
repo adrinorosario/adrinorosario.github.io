@@ -8,8 +8,8 @@ import { projects } from "@/data/projects";
 const Projects = () => (
   <>
     <Seo
-      title="Projects — Portfolio"
-      description="Selected projects in AI/ML and high-performance systems engineering."
+      title="Projects — Adrino Rosario"
+      description="Selected projects in machine learning, computer vision, and mobile AI — from hybrid deep learning architectures to on-device wildlife tracking."
       path="/projects"
     />
     <Navbar />
@@ -22,8 +22,7 @@ const Projects = () => (
           Projects.
         </h1>
         <p className="text-lg text-ink-secondary max-w-2xl mb-16">
-          Case studies in AI infrastructure and high-performance systems. Each
-          one started as a constraint and ended as a deployed thing.
+          Research and engineering projects spanning hybrid deep learning architectures, fine-grain image recognition, astronomical classification, and mobile-first conservation platforms.
         </p>
         <SectionLabel>Index</SectionLabel>
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">
