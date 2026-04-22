@@ -123,6 +123,11 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "ss01", "cv11";
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  html.dark body {
+    color-scheme: dark;
   }
 
   h1, h2, h3, h4, h5, h6 {
