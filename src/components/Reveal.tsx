@@ -82,7 +82,8 @@ export const Reveal = ({
 
   return (
     <Tag
-      ref={ref as unknown as React.Ref<HTMLDivElement>}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
       className={cn(base, visible ? v.shown : v.hidden, className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
