@@ -25,10 +25,10 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 w-full">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs text-ink-muted mb-6 tracking-widest">
+          <p className="font-mono text-[15px] font-semibold text-ink-secondary mb-6 tracking-widest">
             AI · SYSTEMS · ENGINEERING
           </p>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight text-ink mb-8">
+          <h1 className="font-display text-2xl md:text-4xl lg:text-5xl font-extrabold leading-[1.05] tracking-tight text-ink mb-8">
             Building intelligent
             <br />
             systems that
@@ -59,14 +59,27 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
           </div>
         </div>
 
-        <div className="absolute bottom-2 right-6 md:right-10 hidden md:flex flex-col gap-2 font-mono text-[14px] font-semibold text-ink">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
-            <span>Open to interesting problems</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
-            <span>Looking for internships actively</span>
+        <div className="absolute bottom-6 right-6 md:right-10 hidden md:block">
+          <div className="relative bg-paper border border-accent-ai/40 px-5 py-4 shadow-[0_8px_28px_-18px_hsl(var(--accent-ai)/0.55)]">
+            {/* corner ticks — subtle "node" frame */}
+            <span className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-accent-ai" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-accent-ai" />
+            <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-accent-ai" />
+            <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-accent-ai" />
+
+            <p className="font-mono text-[10px] tracking-[0.3em] text-accent-ai mb-3">
+              // STATUS
+            </p>
+            <ul className="font-mono text-[16px] font-semibold text-ink space-y-2">
+              <li className="flex items-center gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
+                <span>Open to interesting problems</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
+                <span>Looking for internships actively</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
