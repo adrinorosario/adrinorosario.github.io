@@ -1,5 +1,8 @@
 import { SectionLabel } from "./SectionLabel";
 import { Mail, Linkedin, Github, FileText, ArrowUpRight } from "lucide-react";
+import { AttentionAmbient } from "./ambient/AttentionAmbient";
+import { Reveal } from "./Reveal";
+import { AnimatedHeadline } from "./AnimatedHeadline";
 
 const links = [
   { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
@@ -13,23 +16,31 @@ const links = [
 ];
 
 export const ContactSection = () => (
-  <section id="contact" className="py-28 md:py-36">
-    <div className="max-w-4xl mx-auto px-6 md:px-10">
-      <SectionLabel number="07">Contact</SectionLabel>
-      <h2 className="font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-ink mb-4">
-        Let's build
-        <br />
-        <span className="italic font-light">something good.</span>
-      </h2>
-      <p className="text-ink-secondary text-lg max-w-xl mb-12 leading-relaxed">
-        I'm currently open to interesting problems in AI infrastructure, ML
-        platform work, and applied systems engineering.
-      </p>
+  <section id="contact" className="relative py-28 md:py-36 overflow-hidden">
+    <AttentionAmbient side="left" />
+    <AttentionAmbient side="right" />
+    <div className="relative max-w-4xl mx-auto px-6 md:px-10">
+      <Reveal variant="fade-up">
+        <SectionLabel number="07">Contact</SectionLabel>
+      </Reveal>
+      <AnimatedHeadline
+        as="h2"
+        stagger={80}
+        className="font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-ink mb-4"
+      >
+        Let's build something good.
+      </AnimatedHeadline>
+      <Reveal variant="fade-up" delay={120}>
+        <p className="text-ink-secondary text-lg max-w-xl mb-12 leading-relaxed">
+          I'm currently open to interesting problems in AI infrastructure, ML
+          platform work, and applied systems engineering.
+        </p>
+      </Reveal>
       <ul className="divide-y divide-border border-y border-border">
-        {links.map((l) => {
+        {links.map((l, i) => {
           const Icon = l.icon;
           return (
-            <li key={l.label}>
+            <Reveal as="li" key={l.label} variant="token-stream" delay={i * 70}>
               <a
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
@@ -44,7 +55,7 @@ export const ContactSection = () => (
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent-ai group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
               </a>
-            </li>
+            </Reveal>
           );
         })}
       </ul>

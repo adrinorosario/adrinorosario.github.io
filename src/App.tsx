@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import Projects from "./pages/Projects.tsx";
 import ProjectDetail from "./pages/ProjectDetail.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import { DetectionCursor } from "@/components/DetectionCursor";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <DetectionCursor />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
