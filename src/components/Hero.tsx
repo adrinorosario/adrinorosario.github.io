@@ -9,16 +9,16 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
   return (
     <section
       id="top"
-      className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden"
+      className="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden"
     >
-      {/* SVG background — desktop only */}
-      <div className="hidden md:block absolute inset-0 opacity-90 pointer-events-none">
+      {/* SVG background — desktop only, full bleed, very subtle */}
+      <div className="hidden md:block absolute inset-0 pointer-events-none">
         <HeroNeuralNet />
       </div>
       {/* mobile fallback line */}
       <div className="md:hidden absolute left-0 right-0 top-1/2 h-px bg-border overflow-hidden">
         <div
-          className="h-px w-1/3 bg-accent-ai/60 animate-ink-pulse"
+          className="h-px w-1/3 bg-accent-ai/40 animate-ink-pulse"
           style={{ strokeDasharray: "20 30" }}
         />
       </div>
@@ -59,9 +59,15 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
           </div>
         </div>
 
-        <div className="absolute bottom-0 right-6 md:right-10 hidden md:flex items-center gap-3 font-mono text-[11px] text-ink-muted">
-          <span className="w-2 h-2 rounded-full bg-accent-systems animate-node-glow" />
-          <span>open to interesting problems</span>
+        <div className="absolute bottom-2 right-6 md:right-10 hidden md:flex flex-col gap-2 font-mono text-[14px] font-semibold text-ink">
+          <div className="flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
+            <span>Open to interesting problems</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
+            <span>Looking for internships actively</span>
+          </div>
         </div>
       </div>
     </section>
