@@ -2,95 +2,105 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Editorial AI/Systems Engineer portfolio
+  All colors are HSL. Tokens drive everything; components must not hard-code colors.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Editorial paper palette */
+    --bg-primary: 45 27% 96%;        /* #F4F3EE */
+    --bg-secondary: 40 27% 91%;      /* #EEEAE0 */
+    --surface: 0 0% 100%;            /* #FFFFFF */
+    --text-primary: 45 8% 9%;        /* #1A1916 */
+    --text-secondary: 45 5% 35%;     /* #5C5A54 */
+    --text-muted: 45 5% 58%;         /* #9A9690 */
+    --border-subtle: 42 14% 81%;     /* #D6D3CA */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Category accents — three only */
+    --accent-ai: 17 88% 42%;         /* #C9440E burnt sienna */
+    --accent-systems: 153 41% 30%;   /* #2D6A4F forest green */
+    --accent-insights: 210 56% 23%;  /* #1A3A5C navy */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* shadcn-compatible aliases */
+    --background: var(--bg-primary);
+    --foreground: var(--text-primary);
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --card: var(--surface);
+    --card-foreground: var(--text-primary);
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --popover: var(--surface);
+    --popover-foreground: var(--text-primary);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --primary: var(--text-primary);
+    --primary-foreground: var(--bg-primary);
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --secondary: var(--bg-secondary);
+    --secondary-foreground: var(--text-primary);
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: var(--bg-secondary);
+    --muted-foreground: var(--text-secondary);
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --accent: var(--accent-ai);
+    --accent-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --sidebar-background: 0 0% 98%;
+    --border: var(--border-subtle);
+    --input: var(--border-subtle);
+    --ring: var(--text-primary);
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --radius: 0.125rem;
 
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: var(--bg-primary);
+    --sidebar-foreground: var(--text-primary);
+    --sidebar-primary: var(--text-primary);
+    --sidebar-primary-foreground: var(--bg-primary);
+    --sidebar-accent: var(--bg-secondary);
+    --sidebar-accent-foreground: var(--text-primary);
+    --sidebar-border: var(--border-subtle);
+    --sidebar-ring: var(--text-primary);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark mode mirrors editorial palette inverted */
+    --bg-primary: 45 8% 9%;
+    --bg-secondary: 45 6% 14%;
+    --surface: 45 6% 11%;
+    --text-primary: 45 27% 96%;
+    --text-secondary: 45 10% 70%;
+    --text-muted: 45 6% 50%;
+    --border-subtle: 45 6% 22%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: var(--bg-primary);
+    --foreground: var(--text-primary);
+    --card: var(--surface);
+    --card-foreground: var(--text-primary);
+    --popover: var(--surface);
+    --popover-foreground: var(--text-primary);
+    --primary: var(--text-primary);
+    --primary-foreground: var(--bg-primary);
+    --secondary: var(--bg-secondary);
+    --secondary-foreground: var(--text-primary);
+    --muted: var(--bg-secondary);
+    --muted-foreground: var(--text-secondary);
+    --accent: var(--accent-ai);
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--border-subtle);
+    --input: var(--border-subtle);
+    --ring: var(--text-primary);
+    --sidebar-background: var(--bg-primary);
+    --sidebar-foreground: var(--text-primary);
+    --sidebar-primary: var(--text-primary);
+    --sidebar-primary-foreground: var(--bg-primary);
+    --sidebar-accent: var(--bg-secondary);
+    --sidebar-accent-foreground: var(--text-primary);
+    --sidebar-border: var(--border-subtle);
+    --sidebar-ring: var(--text-primary);
   }
 }
 
@@ -100,6 +110,82 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Epilogue', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: hsl(var(--text-primary));
+  }
+
+  ::selection {
+    background: hsl(var(--text-primary));
+    color: hsl(var(--bg-primary));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--text-primary));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply uppercase font-medium;
+    font-family: 'Epilogue', system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: hsl(var(--text-muted));
+  }
+
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-editorial {
+    font-family: 'Courier New', ui-monospace, monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .paper-grain {
+    background-color: hsl(var(--bg-secondary));
+    background-image: repeating-linear-gradient(
+      0deg,
+      hsl(var(--border-subtle) / 0.4) 0,
+      hsl(var(--border-subtle) / 0.4) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      hsl(var(--border-subtle) / 0.4) 0,
+      hsl(var(--border-subtle) / 0.4) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }

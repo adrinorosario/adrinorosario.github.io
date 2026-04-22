@@ -1,0 +1,53 @@
+import { SectionLabel } from "./SectionLabel";
+import { Mail, Linkedin, Github, FileText, ArrowUpRight } from "lucide-react";
+
+const links = [
+  { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
+  {
+    icon: Linkedin,
+    label: "linkedin.com/in/yourname",
+    href: "https://linkedin.com/in/yourname",
+  },
+  { icon: Github, label: "github.com/yourname", href: "https://github.com/yourname" },
+  { icon: FileText, label: "Resume / CV (PDF)", href: "/resume.pdf" },
+];
+
+export const ContactSection = () => (
+  <section id="contact" className="py-28 md:py-36">
+    <div className="max-w-4xl mx-auto px-6 md:px-10">
+      <SectionLabel number="07">Contact</SectionLabel>
+      <h2 className="font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-ink mb-4">
+        Let's build
+        <br />
+        <span className="italic font-light">something good.</span>
+      </h2>
+      <p className="text-ink-secondary text-lg max-w-xl mb-12 leading-relaxed">
+        I'm currently open to interesting problems in AI infrastructure, ML
+        platform work, and applied systems engineering.
+      </p>
+      <ul className="divide-y divide-border border-y border-border">
+        {links.map((l) => {
+          const Icon = l.icon;
+          return (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="group flex items-center justify-between py-5 transition-colors hover:text-accent-ai"
+              >
+                <span className="flex items-center gap-4">
+                  <Icon className="w-4 h-4 text-ink-muted group-hover:text-accent-ai transition-colors" />
+                  <span className="font-mono text-sm md:text-base text-ink group-hover:text-accent-ai transition-colors">
+                    {l.label}
+                  </span>
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent-ai group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+);
