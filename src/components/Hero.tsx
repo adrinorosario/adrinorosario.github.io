@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { HeroNeuralNet } from "./HeroNeuralNet";
 
 interface HeroProps {
@@ -6,6 +7,17 @@ interface HeroProps {
 }
 
 export const Hero = ({ onProjectsClick }: HeroProps) => {
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 40) setRevealed(true);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <section
       id="top"
@@ -40,21 +52,21 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
             high-performance systems. I care about latency, correctness, and
             writing the kind of code other people can read at 2am.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <button
               onClick={onProjectsClick}
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-medium hover:bg-accent-ai transition-colors"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-ink text-paper text-sm font-bold tracking-wide shadow-[0_10px_30px_-12px_hsl(var(--ink)/0.55)] hover:bg-accent-ai hover:shadow-[0_12px_34px_-10px_hsl(var(--accent-ai)/0.7)] transition-all"
             >
-              View Projects
+              See Projects
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
             <a
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink/80 text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors"
+              className="font-mono text-xs font-semibold tracking-[0.25em] text-ink-secondary hover:text-accent-ai transition-colors underline-offset-4 hover:underline"
             >
-              Resume / CV
+              OR DOWNLOAD RESUME ↓
             </a>
           </div>
         </div>
@@ -80,6 +92,21 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
                 <span>Looking for internships actively</span>
               </li>
             </ul>
+            <div
+              className={`grid transition-all duration-700 ease-out ${
+                revealed
+                  ? "grid-rows-[1fr] opacity-100 mt-3 pt-3 border-t border-accent-ai/25"
+                  : "grid-rows-[0fr] opacity-0 mt-0 pt-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="font-mono text-[11px] leading-relaxed text-ink-secondary max-w-[240px]">
+                  <span className="text-accent-ai">→</span> Targeting roles in
+                  ML infra, distributed systems &amp; applied research.
+                  Available May–Aug 2026.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
