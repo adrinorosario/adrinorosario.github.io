@@ -1,16 +1,17 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Tensor-flow ambient background.
- * Slowly drifting curves with sampled "tensor" dots — evokes data flowing
- * through a computation graph. Sits at low opacity behind content.
+ * Tensor-field ambient background.
+ * Slowly drifting curves with sampled tensor dots — evokes activations
+ * propagating through a PyTorch / JAX computation graph. Low opacity,
+ * sits behind content.
  */
 interface Props {
   side?: "left" | "right" | "both";
   className?: string;
 }
 
-export const TensorFlowAmbient = ({ side = "both", className = "" }: Props) => {
+export const TensorFieldAmbient = ({ side = "both", className = "" }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number | null>(null);
 

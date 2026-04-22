@@ -1,6 +1,6 @@
 import { Cpu, Brain, Wrench, type LucideIcon } from "lucide-react";
 import { SectionLabel } from "./SectionLabel";
-import { TensorFlowAmbient } from "./ambient/TensorFlowAmbient";
+import { TensorFieldAmbient } from "./ambient/TensorFieldAmbient";
 import { Reveal } from "./Reveal";
 
 interface Group {
@@ -29,8 +29,8 @@ const groups: Group[] = [
 
 export const SkillsBlock = () => (
   <section className="relative py-24 md:py-32 overflow-hidden">
-    <TensorFlowAmbient side="left" />
-    <TensorFlowAmbient side="right" />
+    <TensorFieldAmbient side="left" />
+    <TensorFieldAmbient side="right" />
     <div className="relative max-w-6xl mx-auto px-6 md:px-10">
       <Reveal variant="fade-up">
         <SectionLabel number="05">Stack</SectionLabel>
