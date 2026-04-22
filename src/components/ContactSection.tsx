@@ -37,8 +37,8 @@ export const ContactSection = () => (
                 className="group flex items-center justify-between py-5 transition-colors hover:text-accent-ai"
               >
                 <span className="flex items-center gap-4">
-                  <Icon className="w-4 h-4 text-ink-muted group-hover:text-accent-ai transition-colors" />
-                  <span className="font-mono text-sm md:text-base text-ink group-hover:text-accent-ai transition-colors">
+                  <Icon className="w-5 h-5 text-ink group-hover:text-accent-ai transition-colors" strokeWidth={2.25} />
+                  <span className="font-mono text-base md:text-lg font-bold text-ink group-hover:text-accent-ai transition-colors">
                     {l.label}
                   </span>
                 </span>
