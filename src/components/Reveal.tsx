@@ -27,7 +27,7 @@ export const Reveal = ({
   className,
   as: Tag = "div",
 }: Props) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export const Reveal = ({
 
   return (
     <Tag
-      ref={ref as React.RefObject<HTMLDivElement>}
+      ref={ref as unknown as React.Ref<HTMLDivElement>}
       className={cn(base, visible ? v.shown : v.hidden, className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
