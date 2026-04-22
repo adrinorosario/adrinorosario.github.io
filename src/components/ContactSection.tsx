@@ -5,13 +5,13 @@ import { Reveal } from "./Reveal";
 import { AnimatedHeadline } from "./AnimatedHeadline";
 
 const links = [
-  { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
+  { icon: Mail, label: "adrinorjames@gmail.com", href: "mailto:adrinorjames@gmail.com" },
   {
     icon: Linkedin,
-    label: "linkedin.com/in/yourname",
-    href: "https://linkedin.com/in/yourname",
+    label: "linkedin.com/in/adrinorosario",
+    href: "https://linkedin.com/in/adrinorosario",
   },
-  { icon: Github, label: "github.com/yourname", href: "https://github.com/yourname" },
+  { icon: Github, label: "github.com/adrinorosario", href: "https://github.com/adrinorosario" },
   { icon: FileText, label: "Resume / CV (PDF)", href: "/resume.pdf" },
 ];
 
@@ -32,8 +32,7 @@ export const ContactSection = () => (
       </AnimatedHeadline>
       <Reveal variant="fade-up" delay={120}>
         <p className="text-ink-secondary text-lg max-w-xl mb-12 leading-relaxed">
-          I'm currently open to interesting problems in AI infrastructure, ML
-          platform work, and applied systems engineering.
+          I'm currently seeking research and AI/ML internship opportunities for 2026–27. Open to deep learning, computer vision, and AI research projects.
         </p>
       </Reveal>
       <ul className="divide-y divide-border border-y border-border">

@@ -18,29 +18,22 @@ export const AboutBlock = () => (
             stagger={70}
             className="font-display text-4xl md:text-5xl font-extrabold leading-[1.05] text-ink"
           >
-            Engineer first. Researcher when it's earned.
+            Researcher in training. Engineer by practice.
           </AnimatedHeadline>
         </div>
         <Reveal variant="fade-up" delay={120} className="md:col-span-7 space-y-6 text-[16px] leading-[1.75] text-ink-secondary">
           <p>
-            I work where machine learning meets the harder reality of running
-            it: the queues, the kernels, the GPUs that cost real money, and the
-            users who notice 80 milliseconds. My background is a mix of
-            systems-level coursework, applied research, and shipping.
+            I'm a final-year BCA Honours student at CHRIST University, Bangalore, currently interning at the Centre for Artificial Intelligence at CHRIST. My work sits at the intersection of deep learning systems and empirical research — building models that don't just perform but expose why they perform.
           </p>
           <p>
-            I am most useful on projects where a research idea has to survive
-            contact with production: cutting latency, fitting models into
-            memory, designing schedulers that age well, or rewriting the hot
-            path so the rest of the team can stop thinking about it.
+            My technical foundation spans PyTorch-based deep learning, classical ML on large-scale structured datasets, model efficiency studies, and end-to-end mobile AI deployment. Beyond benchmarks, I pursue open research questions: how local and global representations integrate in visual architectures, and how models handle pragmatic inference in legal text.
           </p>
           <div className="border-l-2 border-accent-systems pl-5 mt-8">
             <p className="font-mono text-[10px] uppercase tracking-widest text-ink-muted mb-2">
-              Current focus
+              Current conviction
             </p>
             <p className="text-ink leading-relaxed">
-              On-device inference, low-latency LLM serving, and the boring
-              infrastructure that makes both possible.
+              The most honest insight often comes from a carefully designed experiment, not a larger model.
             </p>
           </div>
         </Reveal>
