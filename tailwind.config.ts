@@ -19,6 +19,19 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        surface: "hsl(var(--surface))",
+        ink: {
+          DEFAULT: "hsl(var(--text-primary))",
+          secondary: "hsl(var(--text-secondary))",
+          muted: "hsl(var(--text-muted))",
+        },
+        paper: {
+          DEFAULT: "hsl(var(--bg-primary))",
+          secondary: "hsl(var(--bg-secondary))",
+        },
+        "accent-ai": "hsl(var(--accent-ai))",
+        "accent-systems": "hsl(var(--accent-systems))",
+        "accent-insights": "hsl(var(--accent-insights))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -58,6 +71,11 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      fontFamily: {
+        display: ["Fraunces", "Georgia", "serif"],
+        sans: ["Epilogue", "system-ui", "sans-serif"],
+        mono: ["'Courier New'", "ui-monospace", "monospace"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -80,10 +98,25 @@ export default {
             height: "0",
           },
         },
+        "ink-pulse": {
+          "0%": { strokeDashoffset: "0" },
+          "100%": { strokeDashoffset: "-120" },
+        },
+        "node-glow": {
+          "0%, 100%": { opacity: "0.35" },
+          "50%": { opacity: "0.85" },
+        },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "ink-pulse": "ink-pulse 4s linear infinite",
+        "node-glow": "node-glow 3s ease-in-out infinite",
+        "fade-up": "fade-up 0.5s ease-out both",
       },
     },
   },
