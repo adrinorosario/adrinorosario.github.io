@@ -144,7 +144,6 @@ export const HeroNeuralNet = () => {
       >
         <text x="50" y="55">L = -Σ y·log(ŷ)</text>
         <text x="50" y="78" opacity="0.7">∂L/∂w  ↓</text>
-        <text x="VB_W" dx="-220" y="55">η = 3e-4</text>
         <text x={VB_W - 220} y="55">η = 3e-4</text>
         <text x={VB_W - 220} y="78" opacity="0.7">opt: AdamW</text>
         <text x={VB_W / 2} y="40" textAnchor="middle" opacity="0.6">forward →</text>
