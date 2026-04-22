@@ -9,19 +9,19 @@
 
 @layer base {
   :root {
-    /* Editorial paper palette */
-    --bg-primary: 45 27% 96%;        /* #F4F3EE */
-    --bg-secondary: 40 27% 91%;      /* #EEEAE0 */
-    --surface: 0 0% 100%;            /* #FFFFFF */
-    --text-primary: 45 8% 9%;        /* #1A1916 */
-    --text-secondary: 45 5% 35%;     /* #5C5A54 */
-    --text-muted: 45 5% 58%;         /* #9A9690 */
-    --border-subtle: 42 14% 81%;     /* #D6D3CA */
+    /* Editorial blue palette — white paper, soft blue ink */
+    --bg-primary: 0 0% 100%;          /* pure white */
+    --bg-secondary: 210 40% 98%;      /* faintest blue tint */
+    --surface: 0 0% 100%;
+    --text-primary: 215 45% 22%;      /* deep but soft slate-blue */
+    --text-secondary: 213 25% 42%;    /* mid blue-gray */
+    --text-muted: 212 22% 60%;        /* muted blue-gray */
+    --border-subtle: 213 30% 90%;     /* light blue border */
 
-    /* Category accents — three only */
-    --accent-ai: 17 88% 42%;         /* #C9440E burnt sienna */
-    --accent-systems: 153 41% 30%;   /* #2D6A4F forest green */
-    --accent-insights: 210 56% 23%;  /* #1A3A5C navy */
+    /* Category accents — all blue family, mid tones (no dark navy) */
+    --accent-ai: 205 85% 52%;         /* clear bright blue */
+    --accent-systems: 195 70% 48%;    /* cyan-leaning blue */
+    --accent-insights: 220 65% 60%;   /* periwinkle blue */
 
     /* shadcn-compatible aliases */
     --background: var(--bg-primary);
