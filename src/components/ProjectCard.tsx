@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import type { Project } from "@/data/projects";
-import { MetricCallout } from "./MetricCallout";
 import { cn } from "@/lib/utils";
 import { categoryBorder, categoryBgTint, categoryAccent } from "@/lib/categories";
 import { ArrowUpRight, TrendingUp, Github, ExternalLink } from "lucide-react";
@@ -118,8 +117,6 @@ export const ProjectCard = ({ project, index }: { project: Project; index: numbe
           categoryAccent[project.category],
         )}
       />
-      {/* MetricCallout retained on detail pages, not duplicated on card */}
-      <span className="hidden">{MetricCallout.name}</span>
     </Link>
   );
 };
