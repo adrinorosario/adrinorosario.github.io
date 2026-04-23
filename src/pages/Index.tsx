@@ -6,7 +6,7 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { PhilosophyQuote } from "@/components/PhilosophyQuote";
 import { AboutBlock } from "@/components/AboutBlock";
 import { SkillsBlock } from "@/components/SkillsBlock";
-import { InsightsTeaser } from "@/components/InsightsTeaser";
+// import { InsightsTeaser } from "@/components/InsightsTeaser";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { Seo } from "@/components/Seo";
@@ -42,7 +42,7 @@ const Index = () => {
         <PhilosophyQuote />
         <AboutBlock />
         <SkillsBlock />
-        <InsightsTeaser />
+        {/* <InsightsTeaser /> */}
         <ContactSection />
       </main>
       <Footer />
