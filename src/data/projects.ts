@@ -23,6 +23,14 @@ export interface Project {
   reflection: string;
   stack: string[];
   links?: { label: string; href: string }[];
+  /** Tech stack pills for card display. Falls back to `stack` if omitted. */
+  techStack?: string[];
+  /** Single bold result line for card display. */
+  keyMetric?: string;
+  /** GitHub repo URL — TODO: replace placeholder with real URL */
+  githubUrl?: string;
+  /** Live demo / paper / write-up URL — TODO: replace placeholder with real URL */
+  demoUrl?: string;
 }
 
 export const projects: Project[] = [
