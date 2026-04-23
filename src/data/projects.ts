@@ -77,6 +77,10 @@ export const projects: Project[] = [
       "The biggest win wasn't a smarter model — it was deleting copies. Most 'AI latency' problems are systems problems wearing a costume.",
     stack: ["CUDA", "TensorRT", "C++20", "Python", "Nsight"],
     links: [{ label: "Write-up", href: "#" }],
+    techStack: ["CUDA", "TensorRT", "C++20", "Python"],
+    keyMetric: "42 ms p95 latency · 63 FPS on a single consumer GPU",
+    githubUrl: "https://github.com/[username]/realtime-vision-pipeline",
+    demoUrl: "#",
   },
   {
     slug: "edge-nlp-assistant",
@@ -119,6 +123,10 @@ export const projects: Project[] = [
     reflection:
       "The interesting frontier isn't bigger models — it's how cleanly you can fold one into the OS.",
     stack: ["Rust", "Metal", "Python", "PyTorch", "Tokenizers"],
+    techStack: ["Rust", "Metal", "PyTorch", "Tokenizers"],
+    keyMetric: "38 tok/s on a thin laptop · 320 ms first-token",
+    githubUrl: "https://github.com/[username]/edge-nlp-assistant",
+    demoUrl: "#",
   },
   {
     slug: "distributed-inference-router",
@@ -162,6 +170,10 @@ export const projects: Project[] = [
     reflection:
       "Schedulers age well. The model will be replaced in six months; the queueing math will not.",
     stack: ["Rust", "Tokio", "gRPC", "Redis", "Prometheus"],
+    techStack: ["Rust", "Tokio", "gRPC", "Prometheus"],
+    keyMetric: "−22% fleet cost at equal SLO under 4× spikes",
+    githubUrl: "https://github.com/[username]/inference-router",
+    demoUrl: "#",
   },
   {
     slug: "parameter-optimization-study",
@@ -205,6 +217,10 @@ export const projects: Project[] = [
     reflection:
       "The most useful artifact wasn't the winning config — it was the parquet of every loss curve. Future-me will keep mining it.",
     stack: ["PyTorch", "FSDP", "ZeRO", "Slurm", "DuckDB"],
+    techStack: ["PyTorch", "FSDP", "ZeRO", "Slurm"],
+    keyMetric: "1.9× training speedup at matched loss across 184 configs",
+    githubUrl: "https://github.com/[username]/optimizer-sensitivity",
+    demoUrl: "#",
   },
 ];
 
