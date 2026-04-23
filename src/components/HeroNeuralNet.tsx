@@ -38,7 +38,6 @@ export const HeroNeuralNet = () => {
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       className="w-full h-full"
       preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
     >
       <defs>
         <pattern
