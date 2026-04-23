@@ -45,15 +45,19 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 w-full">
         <div className="max-w-3xl">
           <p className="font-mono text-[14px] md:text-[15px] font-semibold text-ink-secondary mb-6 tracking-[0.3em]">
-            AI · RESEARCH · MACHINE LEARNING
+            AI · SYSTEMS · ENGINEERING
           </p>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-ink mb-8">
-            Adrino Rosario James
-            <span className="text-accent-ai">.</span>
+            Building intelligent
             <br />
+            systems that
+            <br />
+            <span className="italic font-light">actually ship.</span>
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-ink-secondary max-w-xl mb-10 leading-[1.6]">
-            Final-year BCA Honours student at CHRIST University, Bangalore, specialising in <span className="text-accent-ai">machine learning, computer vision, and AI research.</span> Currently interning at the Centre for Artificial Intelligence at CHRIST, working at the intersection of deep learning systems and empirical research.
+            Engineer working at the intersection of machine learning and
+            high-performance systems. I care about latency, correctness, and
+            writing the kind of code other people can read at 2am.
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <button
@@ -88,11 +92,11 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
             <ul className="font-mono text-[16px] font-semibold text-ink space-y-2">
               <li className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
-                <span>Open to research opportunities</span>
+                <span>Open to interesting problems</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
-                <span>Seeking AI/ML internships</span>
+                <span>Looking for internships actively</span>
               </li>
             </ul>
             <div
@@ -104,7 +108,9 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
             >
               <div className="overflow-hidden">
                 <p className="font-mono text-[11px] leading-relaxed text-ink-secondary max-w-[240px]">
-                  <span className="text-accent-ai">→</span> Targeting research and AI/ML internship roles for 2026–27. Available for deep learning, computer vision, and AI research projects.
+                  <span className="text-accent-ai">→</span> Targeting roles in
+                  ML infra, distributed systems &amp; applied research.
+                  Available May–Aug 2026.
                 </p>
               </div>
             </div>

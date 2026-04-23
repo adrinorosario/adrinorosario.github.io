@@ -11,19 +11,19 @@ interface Group {
 
 const groups: Group[] = [
   {
-    label: "Languages",
+    label: "Systems",
     icon: Cpu,
-    items: ["Python", "R", "SQL", "C++", "Java", "Dart"],
+    items: ["C++20", "Rust", "CUDA", "Linux", "epoll", "gRPC", "Tokio"],
   },
   {
     label: "ML / AI",
     icon: Brain,
-    items: ["PyTorch", "Scikit-learn", "XGBoost", "OpenCV", "torchvision", "Statistical Analysis"],
+    items: ["PyTorch", "TensorRT", "Triton", "FSDP", "Tokenizers", "vLLM"],
   },
   {
-    label: "Data & Viz",
+    label: "Tools",
     icon: Wrench,
-    items: ["NumPy", "Pandas", "Polars", "Matplotlib", "Seaborn", "Plotly"],
+    items: ["Python", "Nsight", "DuckDB", "Slurm", "Prometheus", "OpenTelemetry"],
   },
 ];
 

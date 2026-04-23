@@ -17,7 +17,7 @@ export const PhilosophyQuote = () => (
         stagger={55}
         className="font-display text-3xl md:text-5xl lg:text-6xl font-light italic leading-[1.15] text-ink"
       >
-        "The most honest insight often comes from a carefully designed experiment, not a larger model."
+        “The interesting work lives in the gap between a model that works in a notebook and a system that holds up in production.”
       </AnimatedHeadline>
     </div>
   </section>

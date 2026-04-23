@@ -31,8 +31,8 @@ const Index = () => {
   return (
     <>
       <Seo
-        title="Adrino Rosario — AI Research & ML Engineer"
-        description="Final-year BCA Honours student at CHRIST University specialising in machine learning, computer vision, and AI research. Building models that don't just perform but expose why they perform."
+        title="AI / Systems Engineer — Portfolio"
+        description="Engineer working at the intersection of machine learning and high-performance systems. Selected work, writing, and case studies."
         path="/"
       />
       <Navbar />
