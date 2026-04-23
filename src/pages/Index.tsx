@@ -3,8 +3,10 @@ import { useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { SelectedWork } from "@/components/SelectedWork";
+import { Publications } from "@/components/Publications";
 import { PhilosophyQuote } from "@/components/PhilosophyQuote";
 import { AboutBlock } from "@/components/AboutBlock";
+import { ResearchInterests } from "@/components/ResearchInterests";
 import { SkillsBlock } from "@/components/SkillsBlock";
 // import { InsightsTeaser } from "@/components/InsightsTeaser";
 import { ContactSection } from "@/components/ContactSection";
@@ -39,8 +41,10 @@ const Index = () => {
       <main>
         <Hero onProjectsClick={scrollToWork} />
         <SelectedWork />
+        <Publications />
         <PhilosophyQuote />
         <AboutBlock />
+        <ResearchInterests />
         <SkillsBlock />
         {/* <InsightsTeaser /> */}
         <ContactSection />
