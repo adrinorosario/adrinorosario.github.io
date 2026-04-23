@@ -92,7 +92,7 @@ export const AttentionAmbient = ({ side = "right" }: Props) => {
         side === "left" ? "left-0" : "right-0"
       } w-[26%]`}
     >
-      <canvas ref={canvasRef} className="w-full h-full opacity-55" />
+      <canvas ref={canvasRef} aria-hidden="true" role="presentation" className="w-full h-full opacity-55" />
     </div>
   );
 };

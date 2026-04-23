@@ -99,7 +99,7 @@ export const TensorFieldAmbient = ({ side = "both", className = "" }: Props) => 
       aria-hidden
       className={`pointer-events-none absolute top-0 bottom-0 ${sideClass} ${className}`}
     >
-      <canvas ref={canvasRef} className="w-full h-full opacity-60" />
+      <canvas ref={canvasRef} aria-hidden="true" role="presentation" className="w-full h-full opacity-60" />
     </div>
   );
 };
