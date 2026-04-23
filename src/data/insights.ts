@@ -9,30 +9,30 @@ export interface Insight {
 
 export const insights: Insight[] = [
   {
-    slug: "latency-is-a-systems-problem",
-    title: "Most AI latency problems are systems problems in costume",
+    slug: "quantization-without-regret",
+    title: "Quantization without regret: when 4-bit is honest",
     excerpt:
-      "Profilers don't lie. The kernels are usually fine; the copies, syncs, and queues are where the milliseconds hide.",
+      "A practitioner's read on weight-only quantization, calibration sets, and the tasks where the loss curve lies.",
     date: "2025.03",
-    readTime: "6 min",
+    readTime: "7 min",
     category: "ai",
   },
   {
-    slug: "schedulers-age-well",
-    title: "Schedulers age well, models don't",
+    slug: "rag-failure-modes",
+    title: "RAG fails in three predictable ways",
     excerpt:
-      "Why investing in queueing math beats chasing the next architecture, and what that means for platform teams.",
+      "Retrieval misses, reasoning hallucinations, and the silent third one: when the model trusts the wrong document.",
     date: "2025.02",
-    readTime: "8 min",
-    category: "systems",
+    readTime: "9 min",
+    category: "ai",
   },
   {
-    slug: "writing-as-a-design-tool",
-    title: "Writing the README first",
+    slug: "vision-out-of-distribution",
+    title: "Detection benchmarks lie about robustness",
     excerpt:
-      "If the design doc reads like an apology, the system will too. A small habit for keeping intent legible.",
+      "What aerial and medical datasets teach us about generalisation that COCO never will.",
     date: "2025.01",
-    readTime: "4 min",
-    category: "insights",
+    readTime: "6 min",
+    category: "ai",
   },
 ];

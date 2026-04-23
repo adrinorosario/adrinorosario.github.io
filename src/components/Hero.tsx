@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { HeroNeuralNet } from "./HeroNeuralNet";
 import { ThemeToggleNeuron } from "./ThemeToggleNeuron";
@@ -45,7 +45,7 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 w-full">
         <div className="max-w-3xl">
           <p className="font-mono text-[14px] md:text-[15px] font-semibold text-ink-secondary mb-6 tracking-[0.3em]">
-            AI · SYSTEMS · ENGINEERING
+            ML RESEARCH · SYSTEMS · ENGINEERING
           </p>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-ink mb-8">
             Building intelligent
@@ -59,7 +59,7 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
             high-performance systems. I care about latency, correctness, and
             writing the kind of code other people can read at 2am.
           </p>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
             <button
               onClick={onProjectsClick}
               className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-ink text-paper text-sm font-bold tracking-wide shadow-[0_10px_30px_-12px_hsl(var(--ink)/0.55)] hover:bg-accent-ai hover:shadow-[0_12px_34px_-10px_hsl(var(--accent-ai)/0.7)] transition-all"
@@ -67,13 +67,15 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
               See Projects
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
+            {/* TODO: place /public/cv.pdf to wire this link to a real CV file */}
             <a
-              href="/resume.pdf"
+              href="/cv.pdf"
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-xs font-semibold tracking-[0.25em] text-ink-secondary hover:text-accent-ai transition-colors underline-offset-4 hover:underline"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-ink text-ink text-sm font-bold tracking-wide hover:bg-ink hover:text-paper transition-all"
             >
-              OR DOWNLOAD RESUME ↓
+              <Download className="w-4 h-4" />
+              Download CV
             </a>
           </div>
         </div>
@@ -97,6 +99,10 @@ export const Hero = ({ onProjectsClick }: HeroProps) => {
               <li className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
                 <span>Looking for internships actively</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-accent-ai animate-node-glow" />
+                <span>Targeting PhD 2025/26 · UK Universities</span>
               </li>
             </ul>
             <div

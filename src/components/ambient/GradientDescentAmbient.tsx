@@ -115,7 +115,7 @@ export const GradientDescentAmbient = ({ side = "left" }: Props) => {
         side === "left" ? "left-0" : "right-0"
       } w-[26%]`}
     >
-      <canvas ref={canvasRef} className="w-full h-full opacity-50" />
+      <canvas ref={canvasRef} aria-hidden="true" role="presentation" className="w-full h-full opacity-50" />
     </div>
   );
 };

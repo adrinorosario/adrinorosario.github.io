@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
+// TODO: ensure /public/cv.pdf exists. Without it, this link 404s silently.
 const items = [
   { label: "Home", href: "/", anchor: "top" },
   { label: "Projects", href: "/projects", anchor: "work" },
+  { label: "Research", href: "/research", anchor: "research" },
   { label: "About", href: "/about", anchor: "about" },
-  { label: "Resume", href: "/resume.pdf", external: true },
+  { label: "CV", href: "/cv.pdf", external: true },
   { label: "Contact", href: "/contact", anchor: "contact" },
 ];
 

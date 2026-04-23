@@ -26,21 +26,29 @@ export const AboutBlock = () => (
             I work where machine learning meets the harder reality of running
             it: the queues, the kernels, the GPUs that cost real money, and the
             users who notice 80 milliseconds. My background is a mix of
-            systems-level coursework, applied research, and shipping.
+            systems-level coursework, applied research, and the slow craft of
+            actually shipping models people use.
           </p>
           <p>
-            I am most useful on projects where a research idea has to survive
-            contact with production: cutting latency, fitting models into
-            memory, designing schedulers that age well, or rewriting the hot
-            path so the rest of the team can stop thinking about it.
+            My current research interests sit in three places that overlap more
+            than they look: <strong className="text-ink">efficient
+            inference and deployment</strong> of large models under real-world
+            constraints; <strong className="text-ink">agentic and RAG
+            systems</strong>, and the failure modes that show up only once
+            reasoning meets retrieval; and <strong className="text-ink">computer
+            vision for scientific data</strong>, where benchmark accuracy and
+            field robustness diverge in interesting ways.
           </p>
           <div className="border-l-2 border-accent-systems pl-5 mt-8">
             <p className="font-mono text-[10px] uppercase tracking-widest text-ink-muted mb-2">
-              Current focus
+              What's next
             </p>
             <p className="text-ink leading-relaxed">
-              On-device inference, low-latency LLM serving, and the boring
-              infrastructure that makes both possible.
+              Pursuing a <strong>PhD in applied ML at a UK university</strong>{" "}
+              (2025/26 entry) on efficient and trustworthy deployment of large
+              models. In the near term, looking for a{" "}
+              <strong>research internship</strong> at a frontier lab where the
+              question is harder than the codebase.
             </p>
           </div>
         </Reveal>

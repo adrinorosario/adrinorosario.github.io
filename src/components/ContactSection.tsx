@@ -4,6 +4,7 @@ import { AttentionAmbient } from "./ambient/AttentionAmbient";
 import { Reveal } from "./Reveal";
 import { AnimatedHeadline } from "./AnimatedHeadline";
 
+// TODO: replace placeholder email and handles with real ones.
 const links = [
   { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
   {
@@ -12,7 +13,7 @@ const links = [
     href: "https://linkedin.com/in/yourname",
   },
   { icon: Github, label: "github.com/yourname", href: "https://github.com/yourname" },
-  { icon: FileText, label: "Resume / CV (PDF)", href: "/resume.pdf" },
+  { icon: FileText, label: "CV (PDF)", href: "/cv.pdf" },
 ];
 
 export const ContactSection = () => (
@@ -31,9 +32,16 @@ export const ContactSection = () => (
         Let's build something good.
       </AnimatedHeadline>
       <Reveal variant="fade-up" delay={120}>
-        <p className="text-ink-secondary text-lg max-w-xl mb-12 leading-relaxed">
+        <p className="text-ink-secondary text-lg max-w-xl mb-4 leading-relaxed">
           I'm currently open to interesting problems in AI infrastructure, ML
           platform work, and applied systems engineering.
+        </p>
+      </Reveal>
+      <Reveal variant="fade-up" delay={160}>
+        <p className="text-ink text-base md:text-[17px] max-w-xl mb-12 leading-relaxed border-l-2 border-accent-ai pl-4">
+          Currently open to <strong>PhD opportunities at UK universities</strong>{" "}
+          (2025/26 entry) and <strong>ML research internships</strong>. Get in
+          touch.
         </p>
       </Reveal>
       <ul className="divide-y divide-border border-y border-border">

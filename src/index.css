@@ -217,6 +217,13 @@
   html.has-detection-cursor select {
     cursor: none;
   }
+  /* Keyboard focus must remain visible even when the detection cursor is hiding
+     the native pointer. Re-assert outline + a visible caret cursor when focused. */
+  html.has-detection-cursor :focus-visible {
+    outline: 2px solid hsl(var(--text-primary)) !important;
+    outline-offset: 3px;
+    cursor: revert;
+  }
   @media (pointer: coarse), (prefers-reduced-motion: reduce) {
     html.has-detection-cursor,
     html.has-detection-cursor body,
