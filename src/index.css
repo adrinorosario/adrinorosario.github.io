@@ -233,3 +233,206 @@
     }
   }
 }
+
+/* =====================================================
+   LANDING PAGE — Minimal Personal Hero
+   Precisely matching juliaturc.com layout & animations.
+   Scoped to .lh-* classes to avoid conflicts.
+   ===================================================== */
+
+/* ── Page shell ── */
+.lh-section {
+  position: relative;
+  min-height: 100dvh;
+  background-color: #f5f5f7; /* near-white, same as julia's */
+  overflow: hidden;
+  /* Left-aligned: large left padding, content lives in left ~40% */
+  display: flex;
+  align-items: center;
+  padding: 80px 64px 80px 88px; /* generous left margin */
+}
+
+/* ── Animated SVG particle canvas — fills viewport behind everything ── */
+.lh-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Content column — narrow, left-hugging ── */
+.lh-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px; /* matches julia's content width */
+}
+
+/* ── Stagger entrance animation ── */
+.lh-enter {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lh-enter.lh-enter-done {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Avatar ── */
+.lh-avatar-wrap {
+  margin-bottom: 32px;
+}
+
+.lh-avatar {
+  width: 144px;        /* ~120px × 1.2 = 144px (+20%) */
+  height: 144px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  /* Playful slight rotation, same as reference */
+  transform: rotate(-2.5deg);
+  /* Dashed border ring matching reference */
+  border: 2px dashed rgba(180, 170, 160, 0.6);
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+/* ── Heading — exact match to juliaturc.com ── */
+/* Julia uses Solway 300, computed ~42px at 1470px viewport */
+.lh-heading {
+  font-family: 'Solway', Georgia, serif !important;
+  font-size: 2.625rem;          /* 42px — exact value from Julia's computed styles */
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #4a4540;
+  margin: 0 0 30px;
+}
+
+.lh-heading strong {
+  font-weight: 700;
+  color: #2a2420;
+  font-style: normal;
+}
+
+/* ── Secondary paragraph — exact match to juliaturc.com ── */
+/* Julia's secondary is ~19px, color ~#5e5c5e (warm mid-gray) */
+.lh-secondary {
+  font-family: 'Solway', Georgia, serif;
+  font-size: 1.1875rem;         /* 19px — exact value from Julia's computed styles */
+  font-weight: 300;
+  line-height: 1.6;
+  color: #5e5a56;               /* Julia's muted body gray */
+  margin: 0 0 44px;
+  max-width: 500px;
+}
+
+/* ── Pills container ── */
+.lh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── Individual pill — label left, icon right ── */
+.lh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px 11px 22px; /* +20%: was 9/16/9/18 */
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  /* Smooth spring-like hover */
+  transition:
+    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease,
+    filter 200ms ease;
+  will-change: transform;
+}
+
+.lh-pill:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  filter: brightness(0.96);
+}
+
+.lh-pill:active {
+  transform: translateY(-1px) scale(1.01);
+  transition-duration: 80ms;
+}
+
+.lh-pill:focus-visible {
+  outline: 2px solid #3a3530;
+  outline-offset: 3px;
+}
+
+/* ── Pill label ── */
+.lh-pill-label {
+  font-family: 'Solway', Georgia, serif;
+  font-size: 0.9375rem;   /* 15px — exact match to Julia's pill text */
+  font-weight: 400;
+  color: #3a3530;
+  white-space: nowrap;
+}
+
+/* ── Pill icon ── */
+.lh-pill-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .lh-section {
+    padding: 72px 32px 72px 32px;
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lh-section {
+    padding: 64px 20px 64px 24px;
+    align-items: flex-start;
+    padding-top: 72px;
+  }
+
+  .lh-avatar {
+    width: 116px;
+    height: 116px;
+  }
+
+  .lh-heading {
+    font-size: 1.875rem;  /* 30px on mobile */
+  }
+
+  .lh-secondary {
+    font-size: 1rem;
+  }
+
+  .lh-pill {
+    padding: 10px 15px 10px 18px;
+  }
+
+  .lh-pill-label {
+    font-size: 0.875rem;
+  }
+}
