@@ -143,6 +143,8 @@
     color: hsl(var(--bg-primary));
   }
 
+  /* Landing page overrides global selection with ocean-blue — see .lh-section */
+
   :focus-visible {
     outline: 2px solid hsl(var(--text-primary));
     outline-offset: 3px;
@@ -236,30 +238,30 @@
 
 /* =====================================================
    LANDING PAGE — Minimal Personal Hero
-   Precisely matching juliaturc.com layout & animations.
    Scoped to .lh-* classes to avoid conflicts.
    ===================================================== */
+
+/* ── Ocean-blue text selection — scoped to entire page since this is a single-page app ── */
+::selection {
+  background: rgba(0, 149, 199, 0.2) !important;
+  color: inherit !important;
+}
+
+/* ── Force white background on html/body for the landing page ── */
+html, body {
+  background-color: #ffffff;
+}
 
 /* ── Page shell ── */
 .lh-section {
   position: relative;
   min-height: 100dvh;
-  background-color: #f5f5f7; /* near-white, same as julia's */
-  overflow: hidden;
-  /* Left-aligned: large left padding, content lives in left ~40% */
+  background-color: #ffffff; /* pure white */
   display: flex;
   align-items: center;
-  padding: 80px 64px 80px 88px; /* generous left margin */
-}
-
-/* ── Animated SVG particle canvas — fills viewport behind everything ── */
-.lh-particles {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
+  justify-content: space-between;
+  padding: 80px 88px 80px 88px;
+  gap: 48px;
 }
 
 /* ── Content column — narrow, left-hugging ── */
@@ -267,7 +269,8 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 560px; /* matches julia's content width */
+  max-width: 560px;
+  flex-shrink: 0;
 }
 
 /* ── Stagger entrance animation ── */
@@ -292,32 +295,29 @@
   }
 }
 
-/* ── Avatar ── */
+/* ── Avatar (+10% → 158px) ── */
 .lh-avatar-wrap {
-  margin-bottom: 32px;
+  margin-bottom: 35px;
 }
 
 .lh-avatar {
-  width: 144px;        /* ~120px × 1.2 = 144px (+20%) */
-  height: 144px;
+  width: 158px;
+  height: 158px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
-  /* Playful slight rotation, same as reference */
   transform: rotate(-2.5deg);
-  /* Dashed border ring matching reference */
   border: 2px dashed rgba(180, 170, 160, 0.6);
   padding: 4px;
   background: #fff;
-  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.09);
   display: block;
 }
 
-/* ── Heading — exact match to juliaturc.com ── */
-/* Julia uses Solway 300, computed ~42px at 1470px viewport */
+/* ── Heading ── */
 .lh-heading {
   font-family: 'Solway', Georgia, serif !important;
-  font-size: 2.625rem;          /* 42px — exact value from Julia's computed styles */
+  font-size: 2.625rem;
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -331,14 +331,23 @@
   font-style: normal;
 }
 
-/* ── Secondary paragraph — exact match to juliaturc.com ── */
-/* Julia's secondary is ~19px, color ~#5e5c5e (warm mid-gray) */
+/* ── Ocean-blue underline on key terms ── */
+.lh-underline-ocean {
+  text-decoration: underline;
+  text-decoration-color: #0095c7;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+  color: inherit;
+}
+
+/* ── Secondary paragraph ── */
 .lh-secondary {
   font-family: 'Solway', Georgia, serif;
-  font-size: 1.1875rem;         /* 19px — exact value from Julia's computed styles */
+  font-size: 1.1875rem;
   font-weight: 300;
   line-height: 1.6;
-  color: #5e5a56;               /* Julia's muted body gray */
+  color: #5e5a56;
   margin: 0 0 44px;
   max-width: 500px;
 }
@@ -347,49 +356,46 @@
 .lh-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* ── Individual pill — label left, icon right ── */
+/* ── Individual pill — Apple-style: icon left, label right, clean glass ── */
 .lh-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 18px 11px 22px; /* +20%: was 9/16/9/18 */
+  gap: 7px;
+  padding: 9px 18px 9px 14px;
   border-radius: 9999px;
   text-decoration: none;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  /* Smooth spring-like hover */
+  background: #f2f2f5;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 1px 1px rgba(255, 255, 255, 0.9) inset;
   transition:
-    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 200ms ease,
-    filter 200ms ease;
+    transform 180ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 180ms ease,
+    background 180ms ease;
   will-change: transform;
 }
 
 .lh-pill:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  filter: brightness(0.96);
+  transform: translateY(-2px) scale(1.03);
+  background: #ebebee;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.1),
+    0 1px 1px rgba(255, 255, 255, 0.8) inset;
 }
 
 .lh-pill:active {
-  transform: translateY(-1px) scale(1.01);
-  transition-duration: 80ms;
+  transform: translateY(0) scale(0.98);
+  transition-duration: 60ms;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .lh-pill:focus-visible {
-  outline: 2px solid #3a3530;
+  outline: 2px solid #0095c7;
   outline-offset: 3px;
-}
-
-/* ── Pill label ── */
-.lh-pill-label {
-  font-family: 'Solway', Georgia, serif;
-  font-size: 0.9375rem;   /* 15px — exact match to Julia's pill text */
-  font-weight: 400;
-  color: #3a3530;
-  white-space: nowrap;
 }
 
 /* ── Pill icon ── */
@@ -399,40 +405,230 @@
   flex-shrink: 0;
 }
 
+/* ── Pill label ── */
+.lh-pill-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Solway', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1d1d1f;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+/* ── Writing panel — right side ── */
+.lh-writing-panel {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 40px;
+}
+
+/* ── Writing trigger — plain text, no button chrome ── */
+.lh-writing-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  font-family: 'Solway', Georgia, serif;
+  font-size: 1.2rem;            /* +20% from 1.0rem */
+  font-weight: 400;
+  color: #4a4540;               /* matches heading tone */
+  letter-spacing: 0;
+  transition: color 140ms ease;
+  user-select: none;
+  outline: none;
+}
+
+.lh-writing-trigger:hover {
+  color: #0095c7;               /* ocean-blue on hover */
+}
+
+.lh-writing-trigger:focus-visible {
+  outline: 2px solid #0095c7;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Chevron — inherits color from trigger */
+.lh-chevron {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: inherit;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.lh-writing-trigger--open .lh-chevron {
+  transform: rotate(180deg);
+  opacity: 0.8;
+}
+
+/* ── Dropdown card ── */
+.lh-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 270px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.09),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  padding: 6px;
+  z-index: 100;
+  animation: lh-dropdown-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lh-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Dropdown item ── */
+.lh-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 130ms ease;
+  cursor: pointer;
+}
+
+.lh-dropdown-item:hover {
+  background: #f5f5f7;
+}
+
+.lh-dropdown-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #eeeef0;
+  color: #0095c7;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lh-dropdown-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Dropdown item text — +20% from base ── */
+.lh-dropdown-label {
+  font-family: 'Solway', Georgia, serif;
+  font-size: 1.05rem;           /* was 0.875rem → +20% ≈ 1.05rem */
+  font-weight: 400;
+  color: #2a2420;
+  letter-spacing: 0;
+}
+
+.lh-dropdown-desc {
+  font-family: 'Solway', Georgia, serif;
+  font-size: 0.93rem;           /* was 0.775rem → +20% ≈ 0.93rem */
+  font-weight: 300;
+  color: #6e6e73;
+  letter-spacing: 0;
+}
+
+/* ── Writing pages ── */
+.writing-page {
+  min-height: 100dvh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 80px 88px;
+  font-family: 'Solway', Georgia, serif;
+}
+
+.writing-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: #6e6e73;
+  text-decoration: none;
+  margin-bottom: 48px;
+  transition: color 140ms ease;
+}
+
+.writing-back:hover { color: #0095c7; }
+
+.writing-page-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #f0f8fc;
+  color: #0095c7;
+  margin-bottom: 20px;
+}
+
+.writing-page h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0 0 16px;
+}
+
+.writing-page-sub {
+  font-size: 1.1rem;
+  color: #6e6e73;
+  font-weight: 300;
+}
+
 /* ── Responsive ── */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .lh-section {
-    padding: 72px 32px 72px 32px;
+    flex-direction: column;
     align-items: flex-start;
-    padding-top: 80px;
+    justify-content: flex-start;
+    padding: 72px 48px 72px 48px;
+  }
+  .lh-writing-panel {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 480px) {
   .lh-section {
-    padding: 64px 20px 64px 24px;
-    align-items: flex-start;
-    padding-top: 72px;
+    padding: 64px 24px 64px 24px;
   }
 
   .lh-avatar {
-    width: 116px;
-    height: 116px;
+    width: 130px;
+    height: 130px;
   }
 
   .lh-heading {
-    font-size: 1.875rem;  /* 30px on mobile */
+    font-size: 1.875rem;
   }
 
   .lh-secondary {
     font-size: 1rem;
   }
 
-  .lh-pill {
-    padding: 10px 15px 10px 18px;
-  }
-
-  .lh-pill-label {
-    font-size: 0.875rem;
+  .writing-page {
+    padding: 64px 24px;
   }
 }
+
+
