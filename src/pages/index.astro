@@ -1,0 +1,187 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site, contactLinks } from "../content/site";
+
+// Reversed and encoded so the address is not sitting in the HTML for scrapers.
+const encodedEmail = Buffer.from([...site.email].reverse().join("")).toString("base64");
+
+const PHOTO = "/more/placeholder.svg";
+---
+
+<Base home>
+  <div class="home-overlay">
+    <div class="home-content">
+      <h1 class="hero-title">{site.name}</h1>
+
+      <p class="hero-subtitle">
+        All we have to decide is what to do with the time that is given us."<br />
+        <span class="quote-author">— Gandalf. The Fellowship of the Ring, Book 1, Chapter 2</span>
+      </p>
+
+      <div class="hero-bio">
+        <p>
+        I am currently working on the alignment science of AI for Law. I believe AI is not ready, and <a href="https://www.reuters.com/legal/government ai-hallucinations-court-filings-show-signs-slowdown-judges-still-sound-alarms-2026-10-23/" target="_blank" rel="noopener">recent incidents</a> have exposed its limitations. I am also working on developing robust systems for disease diagnosis in agriculture. The core underlying premise of these two projects is the plausibility of catastrophic risks these systems pose when not developed responsibly. Yes, AI safety matters for the people, not the AI!
+        </p>
+
+        <p>
+        In my <a href="https://github.com/adrinorosario/preference-pair-in-law" target="_blank" rel="noopener">earlier research</a>, I evaluated datasets for post-training of LLMs, and identified a critical structural loophole while constructing datasets for LLM RL.
+        </p>
+
+        <p>
+          I'm always down for a good chat anytime about life and its wonders. You can hit me up on <a href="https://www.instagram.com/adrinorosario/" target="_blank" rel="noopener">instagram</a>
+        </p>
+      </div>
+
+      <div class="more-sections">
+        <details class="more-section">
+          <summary>Contact</summary>
+          <div class="section-body">
+            <button type="button" class="contact-item copy-btn" data-enc={encodedEmail} title="Click to copy">
+              <Icon name="email" />
+              <span class="contact-label">Email</span>
+              <span class="contact-value"></span>
+              <span class="copy-hint" aria-live="polite"></span>
+            </button>
+            {
+              contactLinks.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener" class="contact-item contact-link">
+                  <Icon name={l.icon} />
+                  <span class="contact-label">{l.label}</span>
+                  <span class="link-tag">[↗]</span>
+                </a>
+              ))
+            }
+          </div>
+        </details>
+
+        <details class="more-section">
+          <summary>CV</summary>
+          <div class="section-body">
+            <a href={site.cv} target="_blank" rel="noopener" class="contact-item contact-link">
+              <Icon name="file" />
+              <span class="contact-label">CV</span>
+              <span class="link-tag">[↗]</span>
+            </a>
+            <!--<a href={site.resume} target="_blank" rel="noopener" class="contact-item contact-link">
+              <Icon name="file" />
+              <span class="contact-label">Résumé</span>
+              <span class="link-tag">[↗]</span>
+            </a> -->
+          </div>
+        </details>
+
+        <!-- Each "More" sits inside the one before it, further down and a little smaller. -->
+        <details class="more-section">
+          <summary class="deep-summary" style="--lv:0;--gap:0px">More</summary>
+          <div class="section-body">
+          I took the inspiration for this site from <a href="https://anastasiakwei.github.io/" target="_blank" rel="noopener">anastasiakwei</a>, and then used Claude Opus 5.5 to design me a similar one. Thank you anastasiakwei. Oh, and the triquetras are my choice.
+          </div>
+
+          <details class="more-section">
+            <summary class="deep-summary" style="--lv:1;--gap:64px">More</summary>
+            <div class="section-body">
+            I am studying at  <a href="https://christuniversity.in/" target="_blank" rel="noopener">Christ University</a>, and have the wonderful opportunity of working alongside with and learning from <a href="https://helenkjoy.com/" target="_blank" rel="noopener">Dr. Helen K Joy</a> and <a href="https://m.christuniversity.in/MUSIC/faculty-details/NTI5OQ==/" target="_blank" rel="noopener"> Dr. Naived Eapen </a> at the Centre for AI. 
+              <p class="more-photo-note">Me at the Infosys campus at Mysore</p>
+              <figure class="more-figure">
+                <img class="more-photo" src="/more/adrino.jpg" alt={site.name} loading="lazy" />
+              </figure>
+              <p class="more-photo-note">Sitting at the IEEE Iconica guest networking dinner</p>
+              <figure class="more-figure">
+                <img class="more-photo" src="/more/ieee_conference_guest_networking_dinner.jpg" alt={site.name} loading="lazy" />
+              </figure>
+            </div>
+
+            <details class="more-section">
+              <summary class="deep-summary" style="--lv:2;--gap:128px">More</summary>
+              <div class="section-body">
+                The beach is where my spirits rise and swim. This Kannur clif-side beach was the best trip I've ever been to, and also where many life altering decisions were taken.
+
+                Oh dear, I just want to blend into Keralam right now.
+                <figure class="more-figure">
+                  <img class="more-photo" src="/more/kannur_beach.jpg" alt={site.name} loading="lazy" />
+                  <figcaption>Savouring the vastness of the ocean at sunset</figcaption>
+                </figure>
+              </div>
+
+              <details class="more-section">
+                <summary class="deep-summary" style="--lv:3;--gap:256px">More</summary>
+                <div class="section-body">
+                I love my family, friends, teachers (oh yes!), and a good time with some tea. I think failures and hard times in life are needed to ground you. What's a good rain when you've not been parched of some life? AND I LOVE DOGS! (Would love it if you could get me a golden or a german shepherd)
+                </div>
+
+                <details class="more-section">
+                  <summary class="deep-summary" style="--lv:4;--gap:512px">More</summary>
+                  <div class="section-body">
+                  Reading is just my everyday job. Rest of the things are just side stints that I pick up along the way. Lord of the Rings, Harry Potter, Shakespeare, and some non-fiction. Anything with a cup of tea. And movies, oh dear...
+                    <figure class="more-figure">
+                      <img class="more-photo" src="more/igp_pub.jpg" alt={site.name} loading="lazy" />
+                    </figure>
+                  </div>
+
+                  <details class="more-section">
+                    <summary class="deep-summary" style="--lv:5;--gap:1024px">More</summary>
+                    <div class="section-body">I've always picked up things that I've terribly failed at. Still do. Oh, I love dipping chocolates in tea as well.</div>
+
+                    <details class="more-section">
+                      <summary class="deep-summary" style="--lv:6;--gap:2048px"><span class="tiny-more">More</span></summary>
+                      <div class="section-body">
+                        It's crazy you made it all the way down here. Hit me up on <a href="https://www.instagram.com/adrinorosario/" target="_blank" rel="noopener">instagram</a>
+                      </div>
+                    </details>
+                  </details>
+                </details>
+              </details>
+            </details>
+          </details>
+        </details>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Dotted words open and close a note in place.
+  document.querySelectorAll<HTMLElement>(".aside, .coffee").forEach((el) => {
+    (el.querySelector(".note-ref") ?? el).addEventListener("click", () => el.classList.toggle("open"));
+    el.addEventListener("keydown", (e) => {
+      if (e.target !== el || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      el.classList.toggle("open");
+    });
+  });
+
+  // Closing a section also closes everything nested inside it.
+  document.querySelectorAll<HTMLDetailsElement>(".more-section").forEach((section) => {
+    section.addEventListener("toggle", () => {
+      if (!section.open) section.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((d) => (d.open = false));
+    });
+  });
+
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>(".copy-btn");
+    if (!btn?.dataset.enc) return;
+    const hint = btn.querySelector(".copy-hint");
+    const value = [...atob(btn.dataset.enc)].reverse().join("");
+    try {
+      await navigator.clipboard.writeText(value);
+      if (hint) hint.textContent = "copied!";
+    } catch {
+      // No clipboard access: show the address so it can still be copied by hand.
+      const shown = btn.querySelector(".contact-value");
+      if (shown) {
+        shown.textContent = value;
+        const range = document.createRange();
+        range.selectNodeContents(shown);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+      }
+      if (hint) hint.textContent = "press ⌘C";
+    }
+    btn.classList.add("copied");
+    window.setTimeout(() => {
+      btn.classList.remove("copied");
+      if (hint) hint.textContent = "";
+    }, 1600);
+  });
+</script>

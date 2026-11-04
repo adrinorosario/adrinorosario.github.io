@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Work {
+  title: string;
+  href: string;
+  authors: string;
+  venue: string;
+  note?: string;
+}
+
+// Add a section or a work by editing this list.
+const sections: { heading: string; works: Work[] }[] = [
+  {
+    heading: "[Research area]",
+    works: [
+      {
+        title: "[Title of the work]",
+        href: "#",
+        authors: "[Authors, with your name among them]",
+        venue: "[Venue or programme, Year]",
+        note: "[Optional: one line on what it did.]",
+      },
+      {
+        title: "[Title of the work]",
+        href: "#",
+        authors: "[Authors]",
+        venue: "[Venue or programme, Year]",
+      },
+    ],
+  },
+  {
+    heading: "[Research area]",
+    works: [
+      {
+        title: "[Title of the work]",
+        href: "#",
+        authors: "[Authors]",
+        venue: "[Venue or programme, Year]",
+      },
+    ],
+  },
+];
+---
+
+<Base title="Research">
+  <div class="section">
+    <div class="container">
+      <h1>Research</h1>
+
+      {
+        sections.map((s) => (
+          <section class="research-section">
+            <h2>{s.heading}</h2>
+            <ul class="work-list">
+              {s.works.map((w) => (
+                <li class="work">
+                  <a class="work-title" href={w.href} target="_blank" rel="noopener">
+                    {w.title}
+                    <span class="out" aria-hidden="true"> ↗</span>
+                  </a>
+                  <span class="work-authors">{w.authors}</span>
+                  <span class="meta">{w.venue}</span>
+                  {w.note && <p class="work-note">{w.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .research-section {
+    margin-top: 2.6rem;
+  }
+
+  .research-section h2 {
+    margin-top: 0;
+  }
+
+  .work-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+  }
+
+  .work {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.15rem 1.05rem;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    transition: border-color 0.2s;
+  }
+
+  .work:hover {
+    border-color: var(--accent);
+  }
+
+  .work-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--heading);
+    transition: color 0.2s;
+  }
+
+  .work-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .work:hover .work-title {
+    color: var(--accent);
+  }
+
+  .work-authors {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .work-note {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+</style>

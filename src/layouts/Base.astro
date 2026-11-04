@@ -1,0 +1,66 @@
+---
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/400-italic.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource/eb-garamond/400.css";
+import "@fontsource/eb-garamond/400-italic.css";
+import "@fontsource/eb-garamond/500.css";
+import "../styles/global.css";
+import Chrome from "../components/Chrome.astro";
+import { knotMarkup } from "../lib/triquetra";
+import { site } from "../content/site";
+
+interface Props {
+  title?: string;
+  home?: boolean;
+}
+const { title, home = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0A1A3D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/smoke.webp" as="image" type="image/webp" />
+    <title>{pageTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={site.description} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" width="0" height="0">
+      <defs><g id="tq" set:html={knotMarkup()} /></defs>
+    </svg>
+
+    <div id="stage" data-home={home ? "true" : "false"}>
+      <div class="stage-grain"></div>
+    </div>
+    {!home && <div class="page-veil"></div>}
+
+    <Chrome />
+
+    {
+      home ? (
+        <main class="main-home">
+          <slot />
+        </main>
+      ) : (
+        <main class="main-page">
+          <slot />
+          <footer class="footer">© {new Date().getFullYear()} · {site.name}</footer>
+        </main>
+      )
+    }
+
+    <script src="../scripts/stage.ts"></script>
+  </body>
+</html>

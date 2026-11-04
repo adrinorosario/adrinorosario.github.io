@@ -1,0 +1,12 @@
+---
+import { icons } from "../content/site";
+
+interface Props {
+  name: keyof typeof icons;
+}
+const { name } = Astro.props;
+---
+
+<svg class="contact-icon" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+  <path fill="currentColor" d={icons[name]}></path>
+</svg>
