@@ -1,0 +1,63 @@
+---
+/** One diary entry's text and its lists (reading, up next, listening …). */
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"now">;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const shelf = Object.entries(entry.data.shelf ?? {}).filter(([, items]) => items.length);
+---
+
+<div class="prose">
+  <Content />
+</div>
+
+{
+  shelf.length > 0 && (
+    <dl class="current">
+      {shelf.map(([label, items]) => (
+        <>
+          <dt>{label}</dt>
+          <dd>
+            {items.map((item, i) => (
+              <>
+                {i > 0 && <br />}
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener">
+                    <em>{item.title}</em>
+                  </a>
+                ) : (
+                  <em>{item.title}</em>
+                )}
+              </>
+            ))}
+          </dd>
+        </>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .current {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: baseline;
+    row-gap: 0.35rem;
+    margin-top: 2.4em;
+  }
+
+  .current dt {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
+
+  .current dd {
+    margin: 0;
+  }
+</style>

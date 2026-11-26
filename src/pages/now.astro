@@ -1,37 +1,63 @@
 ---
+/**
+ * A diary. Each file in content/now/ is one entry: the newest is shown in full,
+ * the rest fall into the timeline below. Template: content/templates/now-entry.md
+ */
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import DiaryEntry from "../components/DiaryEntry.astro";
+import { diaryDate, isoDate } from "../lib/writing";
+
+const entries = (await getCollection("now")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [latest, ...earlier] = entries;
+const stamp = (e: (typeof entries)[number]) => [e.data.place, diaryDate(e.data.date)].filter(Boolean).join(" · ");
 ---
 
 <Base title="Now">
   <div class="section">
     <div class="container now">
       <h1>Now</h1>
-      <p class="updated">Roorkee, India · Updated Friday 20, November</p>
 
-      <div class="prose">
-       
-      And more of the fact, I'm all the more into making myself more human right now.
-        <p>I am right at the stage where I am figuring what I want to do with my life, what my real passions are, and as well as what really makes life fulfilling to me. Currently working on a research project in Image Super Resolution (Computer Vision) at the <a href="https://balarsgroup.github.io/" target="_blank" rel="noopener">Machine Vision Lab</a> in the Indian Institute of Technology, Roorkee with <a href="https://nirmalab.wixsite.com/nirmala-bhatt" target="_blank" rel="noopener" >Nirmala</a>.</p>
-        <p>I just realised that I find research and engineering really interesting, and I ENTIRELY REGRET letting or even using AI for writing code!</p>
-        <p>And more of the fact, I'm all the more into making myself more human right now, by understanding who I am, and what humanity is :)</p>
+      {
+        latest ? (
+          <>
+            <p class="updated">
+              {latest.data.place && <>{latest.data.place} · </>}Updated <time datetime={isoDate(latest.data.date)}>{diaryDate(latest.data.date)}</time>
+            </p>
+            <DiaryEntry entry={latest} />
+          </>
+        ) : (
+          <p class="updated">Nothing here yet.</p>
+        )
+      }
 
-        <dl class="current">
-          <dt>reading</dt>
-          <dd>
-            <a href="https://www.goodreads.com/en/book/show/33.The_Lord_of_the_Rings" target="_blank" rel="noopener"><em>The Lord of the Rings</em></a><br />
-            <a href="https://www.goodreads.com/en/book/show/50489349-the-alignment-problem" target="_blank" rel="noopener"><em>The Alignment Problem</em></a>
-          </dd>
-          <dt>up next</dt>
-          <dd><a href="https://www.goodreads.com/en/book/show/29527162-the-undoing-of-saint-silvanus" target="_blank" rel="noopener"><em>The Undoing of Saint Silvanus</em></a></dd>
-          <dt>listening</dt>
-          <dd><a href="#" target="_blank" rel="noopener">Just my own spotify playlists ;)</a></dd>
-        </dl>
+      {
+        earlier.length > 0 && (
+          <section class="timeline" aria-labelledby="timeline-heading">
+            <h2 id="timeline-heading" class="timeline-heading">Earlier</h2>
+            <ol>
+              {earlier.map((e) => (
+                <li>
+                  <span class="tq-bullet" aria-hidden="true" />
+                  <details class="moment">
+                    <summary>
+                      <time datetime={isoDate(e.data.date)}>{stamp(e)}</time>
+                    </summary>
+                    <div class="moment-body">
+                      <DiaryEntry entry={e} />
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
 
-        <hr />
-        <p class="about-now">
-          This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>. What you have just read describes the essence of who I am right now, and what I am doing. So, you know something about one more person among billions that have walked this earth :). Keep smiling :))))
-        </p>
-      </div>
+      <hr />
+      <p class="about-now">
+        This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>. What you have just read describes the essence of who I am right now, and what I am doing. So, you know something about one more person among billions that have walked this earth :). Keep smiling :))))
+      </p>
     </div>
   </div>
 </Base>
@@ -50,24 +76,88 @@ import Base from "../layouts/Base.astro";
     color: var(--text-secondary);
   }
 
-  .current {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    align-items: baseline;
-    row-gap: 0.35rem;
-    margin-top: 2.4em;
+  .timeline {
+    margin-top: 3.4rem;
   }
 
-  .current dt {
+  .timeline-heading {
+    margin: 0 0 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--panel-border);
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    color: var(--text-secondary);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
-  .current dd {
-    margin: 0;
+  /* A faint thread joins the entries; each sits on it as a small triquetra. */
+  .timeline ol {
+    position: relative;
+    list-style: none;
+  }
+
+  .timeline ol::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    width: 1px;
+    background: var(--panel-border);
+  }
+
+  .timeline li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.3rem 0;
+  }
+
+  .timeline .tq-bullet {
+    position: relative;
+    margin-top: 0.62rem;
+    --c: var(--accent);
+  }
+
+  .moment {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .moment summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--heading);
+    padding: 0.2rem 0;
+    transition: color 0.2s;
+  }
+
+  .moment summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .moment summary::before {
+    content: "+";
+    display: inline-block;
+    width: 1.2em;
+    color: var(--accent);
+  }
+
+  .moment[open] > summary::before {
+    content: "–";
+  }
+
+  .moment summary:hover {
+    color: var(--accent);
+  }
+
+  .moment-body {
+    padding: 0.4rem 0 1rem 1.2em;
   }
 
   hr {

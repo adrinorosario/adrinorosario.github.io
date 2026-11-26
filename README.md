@@ -20,13 +20,29 @@ grep -rn '\[[A-Z]' src/pages
 |---|---|
 | `src/content/site.ts` | Name, description, email, contact links, CV and résumé paths |
 | `src/pages/index.astro` | Quote, bio and the nested "More" sections |
-| `src/pages/now.astro` | Now page |
 | `src/pages/research.astro` | Research, as a list at the top of the file |
-| `src/pages/writing.astro` | Writings |
 | `src/pages/resources.astro` | Resources, as lists at the top of the file |
 | `src/pages/favorites.astro` | Things I Like, as lists at the top of the file |
 
 Put photos in `public/more/` and point the `src` of an image at them. `public/more/placeholder.svg` is the stand-in used until then.
+
+## Writing and the Now diary
+
+Everything you write lives in `content/` as plain Markdown:
+
+| Folder | What happens to it |
+|---|---|
+| `content/templates/` | Ready-made templates. Never published. |
+| `content/drafts/` | Work in progress. Never published. |
+| `content/posted/` | Published on `/writing`, grouped as research notes, blog, articles and essays. |
+| `content/posted/images/` | Offline images for posts. Link them as `./images/name.jpg`. |
+| `content/now/` | Diary entries. The newest is shown on `/now`, the rest in the timeline below it. |
+
+To write a post, copy a template (`research-note.md`, `blog-post.md`, `article.md` or `essay.md`) into `drafts/`, fill it in, then move it into `posted/`. The file name becomes the address: `posted/my-note.md` is `/writing/my-note`. Set `draft: true` or start the file name with `_` to keep a file in `posted/` off the site.
+
+To update the diary, copy `content/templates/now-entry.md` into `content/now/` and name it by its date, e.g. `2026-12-24.md`.
+
+While `npm run dev` is running, new and changed files appear immediately. The live site updates the next time it is built and deployed.
 
 ## Design
 
