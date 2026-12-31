@@ -1,51 +1,72 @@
-# Adrino Rosario James
+# Adrino Rosario James: website
 
-A personal website, built with [Astro](https://astro.build).
-
-```bash
-npm install
-npm run dev      # http://localhost:8080
-npm run build    # outputs to dist/
+```
+index.html                 The full homepage. Edit it whenever you want.
+writings/                  Your articles. One HTML file each.
+  _template.html           Copy this to start an article.
+  _layout.html             The look of all articles.
+assets/                    Fonts and the tab icon.
+Adrino_Rosario_CV.pdf      Your CV. Replace it with a file of the same name.
+build.mjs                  Makes the list of articles. No need to edit it.
+.github/workflows/         Tells GitHub how to publish. No need to edit it.
 ```
 
-## Filling it in
+## Host on GitHub Pages (one time)
 
-Every piece of text still to be written is in `[square brackets]`, and links still to be set use `href="#"`. To list what is left:
+1. Extract the zip into your repository folder. `index.html` must be at the top level of the repository, not inside another folder.
+2. Make sure that the hidden folder `.github` is also there. The site does not publish without it.
+3. On GitHub, open the repository, then **Settings > Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. In the repository folder, run:
 
 ```bash
-grep -rn '\[[A-Z]' src/pages
+git add .
 ```
 
-| File | Holds |
-|---|---|
-| `src/content/site.ts` | Name, description, email, contact links, CV and résumé paths |
-| `src/pages/index.astro` | Quote, bio and the nested "More" sections |
-| `src/pages/research.astro` | Research, as a list at the top of the file |
-| `src/pages/resources.astro` | Resources, as lists at the top of the file |
-| `src/pages/favorites.astro` | Things I Like, as lists at the top of the file |
+```bash
+git commit -m "New website"
+```
 
-Put photos in `public/more/` and point the `src` of an image at them. `public/more/placeholder.svg` is the stand-in used until then.
+```bash
+git push
+```
 
-## Writing and the Now diary
+5. Open the **Actions** tab. When "Publish website" is green, the address is in **Settings > Pages**.
 
-Everything you write lives in `content/` as plain Markdown:
+- If the repository name is `adrinorosario.github.io`, the address is `https://adrinorosario.github.io`. For any other name, it is `https://adrinorosario.github.io/repository-name/`. Both work.
+- If the push was before step 3 and the job is red, open **Actions > Publish website > Run workflow**.
+- The publish step runs on the branch `main` or `master`.
+- With a free GitHub account, the repository must be public.
 
-| Folder | What happens to it |
-|---|---|
-| `content/templates/` | Ready-made templates. Never published. |
-| `content/drafts/` | Work in progress. Never published. |
-| `content/posted/` | Published on `/writing`, grouped as research notes, blog, articles and essays. |
-| `content/posted/images/` | Offline images for posts. Link them as `./images/name.jpg`. |
-| `content/now/` | Diary entries. The newest is shown on `/now`, the rest in the timeline below it. |
+## Change the homepage
 
-To write a post, copy a template (`research-note.md`, `blog-post.md`, `article.md` or `essay.md`) into `drafts/`, fill it in, then move it into `posted/`. The file name becomes the address: `posted/my-note.md` is `/writing/my-note`. Set `draft: true` or start the file name with `_` to keep a file in `posted/` off the site.
+Edit `index.html`, then commit and push. You can also edit it on github.com with the pencil button.
 
-To update the diary, copy `content/templates/now-entry.md` into `content/now/` and name it by its date, e.g. `2026-12-24.md`.
+### Colours, modes and background
 
-While `npm run dev` is running, new and changed files appear immediately. The live site updates the next time it is built and deployed.
+These are in `index.html`, in three marked blocks. The articles copy them automatically.
 
-## Design
+- `shared-look`: the colours. The first list is light mode, the second is dark mode.
+- `shared-mode`: selects light or dark mode. It uses the last choice of the visitor, or the setting of their device.
+- `shared-background`: the moving sand. `SPEED` changes how fast it moves: `0.5` is half as fast, `2` is twice as fast.
 
-- **Triquetras:** the shape is drawn in `src/lib/triquetra.ts`, along with the colour palette. Their positions, sizes and colours are the `FIELD` list in `src/scripts/stage.ts`.
-- **Background:** `public/smoke.webp`, a smoke texture that only darkens: it is multiplied over `--navy` (`#0F2557`) in `src/styles/global.css`, so every pixel is navy and black. On average it keeps 70% navy, giving `#0A1A3D`. Change `--navy` to recolour it.
-- **Accent:** silver (`#C0C0C0`), set as `--accent` in `src/styles/global.css`.
+Keep the `id` names. Without them, the articles lose their look.
+
+## Add an article
+
+1. Put an HTML file in `writings/`, for example `writings/my-first-article.html`. Start from `_template.html`.
+2. Commit and push. On github.com you can also open `writings/` and use **Add file > Upload files**.
+
+The title goes on the homepage and links to the article.
+
+- `<title>` is the name in the list. The date (`YYYY-MM-DD`) sets the order, newest first. An article with no date goes last.
+- The article gets the same look as the homepage. A file with its own `<style>` or stylesheet keeps its own look.
+- A name that starts with `_` is a draft. The website does not show it, but it is visible in a public repository.
+- For an article with images, make a folder: `writings/my-article/index.html`, with the images beside it.
+
+## Test on your computer (optional)
+
+Install Node.js 18 or later, then run this in the repository folder and open http://localhost:3000:
+
+```bash
+node build.mjs dev
+```

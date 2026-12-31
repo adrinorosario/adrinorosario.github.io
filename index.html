@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrino Rosario James</title>
+  <meta name="description"
+    content="Adrino Rosario James: computer vision research and software engineering. Research Intern at the Machine Intelligence Lab, IIT Roorkee.">
+  <meta name="theme-color" content="#cfdef1">
+  <script id="shared-mode">
+    // Uses the last choice of the visitor. With no choice, it uses the setting of the device.
+    {
+      let choice; try { choice = localStorage.theme; } catch { }
+      document.documentElement.dataset.theme = choice || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adrino Rosario James">
+  <meta property="og:description" content="Computer vision research and software engineering.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- =====================================================================
+     HOW THIS FILE IS ORGANISED
+     STYLE     colours, fonts, layout
+     1 HERO    2 INTRO + WRITING    3 EXPERIENCE
+     4 PUBLICATIONS + PROJECTS      5 AWARDS      6 CONTACT
+     SCRIPT    writing list
+     Search for "=== 3" (for example) to go to a section.
+     ===================================================================== -->
+
+  <style>
+    @font-face {
+      font-family: Fraunces;
+      src: url(assets/fonts/fraunces.woff2) format("woff2");
+      font-weight: 100 900;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Fraunces;
+      src: url(assets/fonts/fraunces-italic.woff2) format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Inter;
+      src: url(assets/fonts/inter.woff2) format("woff2");
+      font-weight: 100 900;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Tinos;
+      src: url(assets/fonts/tinos-bold.woff2) format("woff2");
+      font-weight: 700;
+      font-display: swap
+    }
+  </style>
+  <style id="shared-look">
+    /* ---- Change the colours here. The articles use them too. ---- */
+    :root {
+      color-scheme: light;
+      /* LIGHT MODE */
+      --p1: #000000;
+      --p2: #030211;
+      --p3: #02052d;
+      --p4: #050e4a;
+      --p5: #0d1b71;
+      --p6: #152897;
+      --p7: #2046c1;
+      --p8: #2359bf;
+      --p9: #286ace;
+      --p10: #2c76d2;
+      /* ten steps, from black to bright blue */
+      --on: #fff;
+      /* text on the coloured panels */
+      --base: #cfdef1;
+      /* page colour under the moving sand */
+      --sheet: #f8fbfff0;
+      --sheet-solid: #f8fbff;
+      /* white panels, and the menu */
+      --rule: #050e4a2b;
+      --chip: #050e4a14;
+      --chart: #fff;
+      --sky: #02052d;
+      --highlight: #2c76d280;
+      /* highlight under the headings */
+      --research: #a9c3ff;
+      --engineering: #d0f3fc;
+      --job-text: var(--p2);
+      /* the two experience boxes and their text */
+      --text: var(--p2);
+      --soft: var(--p4);
+      --hover: var(--p6);
+      --focus: var(--p7);
+      --serif: Fraunces, Georgia, serif;
+      --name: "Times New Roman", Times, Tinos, serif;
+      /* your name; Tinos is for phones without Times */
+      --sans: Inter, system-ui, sans-serif;
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      /* DARK MODE */
+      --p1: #ffffff;
+      --p2: #eefdfc;
+      --p3: #d2fafd;
+      --p4: #b5f1fa;
+      --p5: #8ee4f2;
+      --p6: #68d7ea;
+      --p7: #3eb9df;
+      --p8: #40a6dc;
+      --p9: #3195d7;
+      --p10: #2d89d3;
+      /* ten steps, from white to bright blue */
+      --on: #050c22;
+      --base: #07112c;
+      --sheet: #081536e0;
+      --sheet-solid: #0b1a41;
+      --rule: #ffffff24;
+      --chip: #ffffff17;
+      --chart: #ffffff0f;
+      --sky: #030818;
+      --highlight: #2d89d3a6;
+      --research: var(--p5);
+      --engineering: var(--p10);
+      --job-text: var(--on)
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      background: var(--base);
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: .16em;
+      text-decoration-thickness: 1px
+    }
+
+    a:hover {
+      color: var(--hover)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 4px
+    }
+
+    /* The moving sand, and the two buttons at the bottom right */
+    .bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100lvh;
+      z-index: -1;
+      pointer-events: none
+    }
+
+    .controls {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9;
+      display: flex;
+      padding: 4px;
+      border-radius: 99px;
+      background: var(--p2);
+      font: 500 13px/1 var(--sans)
+    }
+
+    .controls button {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 99px;
+      background: none;
+      color: var(--on);
+      font: inherit;
+      cursor: pointer
+    }
+
+    .controls button:hover {
+      text-decoration: underline
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    @media print {
+
+      .bg,
+      .controls {
+        display: none
+      }
+    }
+  </style>
+  <style>
+    :root {
+      --pad: max(20px, calc(50% - 590px))
+    }
+
+    /* space at the left and right of the page */
+    body {
+      font: 17px/1.6 var(--sans)
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    ul {
+      margin: 0
+    }
+
+    ul {
+      padding: 0;
+      list-style: none
+    }
+
+    section {
+      padding: clamp(30px, 3.4vw, 46px) var(--pad) 0
+    }
+
+    .label {
+      font: 400 14px/1.4 var(--sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 22px
+    }
+
+    .title {
+      font: 900 clamp(2.2rem, 4.2vw, 3.5rem)/.98 var(--serif);
+      letter-spacing: -.025em;
+      width: fit-content;
+      margin-bottom: clamp(18px, 1.8vw, 26px)
+    }
+
+    .two>*,
+    .tools,
+    .card {
+      background: var(--sheet);
+      border: 1px solid var(--rule)
+    }
+
+    /* ---- Menu: always open on large screens, behind an icon on small screens ---- */
+    .menu {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      font: 500 15px/1 var(--sans)
+    }
+
+    .menu ul {
+      display: flex;
+      padding: 4px;
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      background: var(--sheet-solid)
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 99px;
+      text-decoration: none
+    }
+
+    .menu a:hover {
+      background: var(--p6);
+      color: var(--on)
+    }
+
+    .menu button {
+      display: none
+    }
+
+    /* A jump stops below the menu. */
+    section[id] {
+      scroll-margin-top: 36px
+    }
+
+    #writing,
+    #tools {
+      scroll-margin-top: 80px
+    }
+
+    /* ---- 1 Hero ---- */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(44px, 5.5vw, 76px) var(--pad) clamp(20px, 2.4vw, 32px)
+    }
+
+    h1 {
+      font: 700 clamp(2.9rem, 9vw, 8.6rem)/.92 var(--name);
+      letter-spacing: -.03em;
+      margin-left: -.02em;
+      white-space: nowrap;
+      width: fit-content
+    }
+
+    .lead {
+      font: 400 clamp(1.3rem, 2vw, 1.8rem)/1.38 var(--serif);
+      max-width: 27em;
+      margin: clamp(24px, 2.6vw, 40px) 0 0
+    }
+
+    .lead p+p {
+      margin-top: .75em
+    }
+
+    .lead b {
+      font-weight: 700;
+      font-style: italic
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1.4em;
+      font: 500 16px/1 var(--sans)
+    }
+
+    .links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 99px;
+      background: var(--sheet);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--rule);
+      text-decoration: none
+    }
+
+    .links a:hover {
+      box-shadow: inset 0 0 0 2px var(--p7)
+    }
+
+    .links a.main {
+      background: var(--p6);
+      color: var(--on);
+      box-shadow: none
+    }
+
+    .links a.main:hover {
+      background: var(--p5)
+    }
+
+    /* ---- 2 Intro and writing ---- */
+    .mark {
+      font: 700 clamp(1.5rem, 2.1vw, 1.9rem)/1.25 var(--serif);
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 0 .18em;
+      margin-left: -.18em;
+      background: linear-gradient(var(--highlight), var(--highlight)) 0 88%/100% 38% no-repeat
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px
+    }
+
+    .two>* {
+      border-radius: 22px;
+      padding: clamp(22px, 2.4vw, 32px)
+    }
+
+    .about {
+      font: 400 clamp(1.12rem, 1.35vw, 1.25rem)/1.5 var(--serif)
+    }
+
+    .about p+p {
+      margin-top: .8em
+    }
+
+    .two .mark:not(:first-child) {
+      margin-top: 28px
+    }
+
+    /* The writing list is as tall as the left panel and scrolls inside itself. */
+    #writing {
+      display: flex;
+      flex-direction: column
+    }
+
+    .list {
+      flex: 1;
+      contain: size;
+      overflow-y: auto;
+      overscroll-behavior: auto;
+      padding-right: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--p7) transparent
+    }
+
+    .list.more {
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), #0003);
+      mask-image: linear-gradient(#000 calc(100% - 56px), #0003)
+    }
+
+    .list:empty {
+      display: none
+    }
+
+    .list li {
+      font: 600 clamp(1.12rem, 1.35vw, 1.25rem)/1.33 var(--serif);
+      padding: 7px 4px
+    }
+
+    .list a {
+      text-decoration: none
+    }
+
+    .list a:hover {
+      text-decoration: underline
+    }
+
+    .interests {
+      grid-column: 1/-1;
+      font: 400 clamp(1.12rem, 1.35vw, 1.25rem)/1.6 var(--serif)
+    }
+
+    .interests .mark {
+      margin: 0 .1em 0 0;
+      font-size: 1.15em
+    }
+
+    .empty {
+      font: italic 400 clamp(1.12rem, 1.35vw, 1.25rem)/1.4 var(--serif);
+      color: var(--soft)
+    }
+
+    /* ---- 3 Experience and tools ---- */
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    .job {
+      border-radius: 22px;
+      padding: clamp(22px, 2.4vw, 32px);
+      color: var(--job-text)
+    }
+
+    .job.research {
+      background: var(--research)
+    }
+
+    .job.engineering {
+      background: var(--engineering)
+    }
+
+    .job h2 {
+      font: 900 clamp(1.7rem, 2.5vw, 2.2rem)/1.05 var(--serif);
+      letter-spacing: -.02em;
+      margin-bottom: 16px
+    }
+
+    .job article+article {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent)
+    }
+
+    .job h3 {
+      font: 700 1.35rem/1.3 var(--serif)
+    }
+
+    .job p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-top: 4px
+    }
+
+    .job .org {
+      font-weight: 500
+    }
+
+    .job .when+p {
+      margin-top: 10px
+    }
+
+    .job a:hover,
+    .contact a:hover {
+      color: inherit;
+      text-decoration-thickness: 3px
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      gap: 20px 40px;
+      border-radius: 22px;
+      padding: clamp(22px, 2.4vw, 32px)
+    }
+
+    .tools-title {
+      margin-top: clamp(30px, 3.4vw, 46px)
+    }
+
+    .tools .label {
+      margin-bottom: 10px;
+      color: var(--soft)
+    }
+
+    .tools p {
+      font: 700 clamp(1.3rem, 1.9vw, 1.7rem)/1.35 var(--serif);
+      letter-spacing: -.01em
+    }
+
+    /* ---- 4 Publications and projects ---- */
+    .card {
+      border-radius: 26px;
+      padding: clamp(14px, 1.3vw, 18px);
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px
+    }
+
+    .card .in {
+      padding: 20px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .card h3 {
+      font: 700 1.5rem/1.22 var(--serif);
+      margin-bottom: 10px
+    }
+
+    .card p {
+      font-size: 16px;
+      line-height: 1.55
+    }
+
+    .card p+p {
+      margin-top: 1em
+    }
+
+    .meta {
+      color: var(--soft)
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 18px;
+      font: 500 13px/1 var(--sans)
+    }
+
+    .tags li,
+    .tags a {
+      padding: 8px 11px;
+      border-radius: 99px;
+      background: var(--chip)
+    }
+
+    .tags a {
+      background: var(--p6);
+      color: var(--on);
+      text-decoration: none;
+      display: block;
+      position: relative
+    }
+
+    .tags a::after {
+      content: "";
+      position: absolute;
+      inset: -8px -4px
+    }
+
+    .tags a:hover {
+      background: var(--p5)
+    }
+
+    .tags li:has(a) {
+      padding: 0;
+      background: none
+    }
+
+    .pub {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(8px, 2vw, 28px);
+      align-items: center
+    }
+
+    .pub>svg {
+      background: var(--chart)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(20px, 1.7vw, 24px)
+    }
+
+    .grid .card {
+      grid-column: span 2
+    }
+
+    .grid .big {
+      grid-column: span 3
+    }
+
+    /* ---- 5 Awards ---- */
+    .awards {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 20px
+    }
+
+    .award {
+      color: var(--on);
+      background: var(--p4);
+      border-radius: 22px;
+      padding: clamp(24px, 2.4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      min-height: 230px
+    }
+
+    .award:nth-child(2) {
+      background: var(--p7)
+    }
+
+    .award:nth-child(3) {
+      background: var(--p10)
+    }
+
+    /* The type and year of each award, for example "Scholarship, 2025–26" */
+    .award .when {
+      width: fit-content;
+      margin: 0 -10px 22px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--on);
+      color: var(--p4);
+      font-weight: 800;
+      font-size: 1.12rem;
+      line-height: 1.25
+    }
+
+    .award h3 {
+      font: 700 1.6rem/1.2 var(--serif);
+      margin-top: auto
+    }
+
+    .award:first-child h3 {
+      font-size: clamp(1.9rem, 3.2vw, 3rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -.02em
+    }
+
+    .award h3+p {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.5
+    }
+
+    /* ---- 6 Contact ---- */
+    .contact {
+      background: var(--p3);
+      color: var(--on);
+      margin-top: clamp(40px, 5vw, 72px);
+      padding-top: clamp(32px, 4vw, 52px);
+      padding-bottom: 84px
+    }
+
+    .mail {
+      display: block;
+      font: 900 clamp(1.4rem, 5vw, 4.4rem)/1.1 var(--serif);
+      letter-spacing: -.03em;
+      text-decoration: none
+    }
+
+    .contact ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+      margin-top: 14px;
+      font: 600 1.5rem/44px var(--serif)
+    }
+
+    .contact footer {
+      margin-top: 28px;
+      font-size: 14px;
+      opacity: .8
+    }
+
+    @media(max-width:900px) {
+      .menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px
+      }
+
+      .menu button {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--p2);
+        color: var(--on);
+        cursor: pointer
+      }
+
+      .menu ul {
+        display: none
+      }
+
+      .menu.open ul {
+        display: block;
+        width: 200px;
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+        padding: 8px;
+        border-radius: 22px;
+        box-shadow: 0 8px 30px #02052d40
+      }
+
+      .menu a {
+        min-height: 46px;
+        font-size: 17px
+      }
+    }
+
+    @media print {
+      .menu {
+        display: none
+      }
+    }
+
+    @media(max-width:820px) {
+
+      .two,
+      .pub,
+      .jobs,
+      .tools,
+      .awards {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .grid .card,
+      .grid .big {
+        grid-column: span 6
+      }
+
+      .award {
+        min-height: 0
+      }
+
+      .list {
+        contain: none;
+        flex: none;
+        max-height: 330px
+      }
+
+      .pub>svg text {
+        font-size: 21px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- === MENU ============================================================ -->
+  <!-- To add an item, copy one line. The address is # and the id of the section. -->
+  <nav class="menu" id="menu" aria-label="Sections">
+    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-list">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h16M3 11h16M3 16h16" />
+      </svg>
+    </button>
+    <ul id="menu-list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- === 1 HERO ========================================================= -->
+  <header class="hero" id="top">
+    <h1>Adrino<br>Rosario James</h1>
+
+    <div class="lead">
+      <p>I <b>research burst image super-resolution</b>, <b>computer vision</b>, and <b>build software around machine
+          learning</b>.</p>
+      <p>I’m currently a Research Intern in computer vision at the <a href="https://balarsgroup.github.io/">Machine
+          Intelligence Lab, IIT Roorkee</a>.</p>
+      <nav class="links" aria-label="Quick links">
+        <a class="main" href="Adrino_Rosario_CV.pdf" target="_blank">CV</a>
+        <a href="mailto:adrinorjames@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/adrinorosario">LinkedIn</a>
+        <a href="https://github.com/adrinorosario">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- === 2 INTRO + WRITING ============================================== -->
+    <section class="two" id="about">
+      <div>
+        <h2 class="mark">Who I am</h2>
+        <div class="about">
+          <p>I’m a Bachelor of Computer Applications (Honours with Research) student at <a
+              href="https://christuniversity.in/">CHRIST University</a>, Bangalore, and I expect to graduate in 2028.
+          </p>
+          <p>I do research in computer vision, and am currently exploring the applications of <b>geometry</b> in image
+            processing and reconstruction</p>
+        </div>
+
+        <h2 class="mark">What I’m looking for</h2>
+        <div class="about">
+          <p>I’m currently looking for researchers/engineers who can collaborate at the
+            Centre for AI, CHRIST, to build <a href="#projects">Undiagnosed</a>.</p>
+        </div>
+      </div>
+
+      <!-- This list fills itself from the files in the "writings" folder.
+       Do not type posts here. See README.md, "Add a post". -->
+      <div id="writing">
+        <h2 class="mark">What I’m writing</h2>
+        <ul class="list" id="posts"></ul>
+        <p class="empty" id="no-posts">Nothing published yet.</p>
+      </div>
+
+      <p class="interests" id="interests"><strong class="mark">Research interests:</strong> image super-resolution and
+        restoration, burst image super-resolution, inverse problems in imaging, generative models for restoration,
+        geometric methods for imaging.</p>
+    </section>
+
+    <!-- === 3 EXPERIENCE =================================================== -->
+    <section id="experience">
+      <div class="jobs">
+
+        <div class="job research">
+          <h2>Research experience</h2>
+          <article>
+            <h3>Research Intern, Computer Vision</h3>
+            <p class="org"><a href="https://balarsgroup.github.io/">Machine Intelligence Lab</a>, IIT Roorkee</p>
+            <p class="when">Nov 2026 – Present</p>
+            <p>Exploring and developing burst image super-resolution models with Mamba state space models and Flow
+              Matching, under the guidance of Dr. Balasubramanian Raman.</p>
+          </article>
+          <article>
+            <h3>Research Intern</h3>
+            <p class="org">Centre for Artificial Intelligence, CHRIST University</p>
+            <p class="when">May 2026 – Nov 2026</p>
+            <p>Developed diagnosis framework for backward disease prognosis in Hevea Brasiliensis; currently under
+              deliberation for conference submission.</p>
+          </article>
+        </div>
+
+        <div class="job engineering">
+          <h2>Engineering experience</h2>
+          <article>
+            <h3>Software Engineer Intern</h3>
+            <p class="org">Sunbird Straws, Bangalore</p>
+            <p class="when">Feb 2025 – May 2025</p>
+            <p>Designed Node.js and PostgreSQL transaction pipelines for payment workflows, with ACID-compliant state
+              transitions that removed race-condition inconsistencies in production data.</p>
+          </article>
+        </div>
+
+      </div>
+
+      <h2 class="title tools-title" id="tools">Tools</h2>
+      <div class="tools">
+        <div>
+          <h3 class="label">Languages</h3>
+          <p>Python, C++, Java,<br>SQL, R</p>
+        </div>
+        <div>
+          <h3 class="label">Machine learning and vision</h3>
+          <p>PyTorch, torchvision,<br>OpenCV, NumPy</p>
+        </div>
+        <div>
+          <h3 class="label">Engineering tools</h3>
+          <p>Git, Docker,<br>AWS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === 4 PUBLICATIONS + PROJECTS ====================================== -->
+    <section id="publications">
+      <h2 class="title">Publications</h2>
+
+      <article class="card pub">
+        <svg viewBox="0 0 520 330" role="img"
+          aria-label="Held-out accuracy: the length-only baseline scored 63.0 percent. Five content-reading scorers scored between 53.2 and 60.0 percent.">
+          <g font-family="Inter,sans-serif" font-size="15" style="fill:var(--p2)">
+            <text x="36" y="44" font-size="17" font-weight="600">Held-out accuracy on preference pairs</text>
+            <path d="M36 262H484" style="stroke:var(--rule)" />
+            <g font-size="14" text-anchor="middle" style="fill:var(--soft)"><text x="36" y="286"
+                text-anchor="start">50%</text><text x="185" y="286">55%</text><text x="335" y="286">60%</text><text
+                x="484" y="286" text-anchor="end">65%</text></g>
+            <path d="M36 256v6M185 256v6M335 256v6M484 256v6" style="stroke:var(--rule)" />
+            <text x="132" y="94">Five content-reading scorers</text>
+            <rect x="132" y="108" width="203" height="18" rx="4" style="fill:var(--p10)" />
+            <text x="132" y="150" font-size="14" style="fill:var(--soft)">53.2%</text><text x="335" y="150"
+              font-size="14" text-anchor="end" style="fill:var(--soft)">60.0%</text>
+            <text x="410" y="196" text-anchor="end">Length only, reads no content</text>
+            <circle cx="425" cy="221" r="9" style="fill:var(--p6)" />
+            <text x="408" y="226" text-anchor="end" font-weight="600">63.0%</text>
+          </g>
+        </svg>
+        <div class="in">
+          <h3>Analyzing Preference Pairs for Surface-Property Exploitation</h3>
+          <p><b>Adrino Rosario James</b>, Rajesh Kanna R, Deepthi Das</p>
+          <p class="meta">Accepted at the International Conference on Artificial Intelligence and Emerging Technologies
+            (ICAIET 2027), Bhubaneswar, India</p>
+          <p>An audit of 984 automatically constructed legal preference pairs. A baseline that looks only at length
+            scored numerically above five scorers that read the content. The bias was traced to one filtering criterion.
+          </p>
+          <ul class="tags">
+            <li>LLM post-training</li>
+            <li>Data auditing</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2 class="title">Projects</h2>
+      <!-- To add a project: copy one <article class="card">…</article> block.
+       class="card big" = half width. class="card" = one third.
+       To change a GitHub link, edit the address in the first item of its tags.
+       To remove the link, delete that <li>…</li>. -->
+      <div class="grid">
+
+        <article class="card big">
+          <svg viewBox="0 0 600 300" aria-hidden="true">
+            <rect width="600" height="300" style="fill:var(--p7)" />
+            <g style="fill:var(--on)">
+              <rect x="50" y="62" width="104" height="136" rx="8" opacity=".45" />
+              <rect x="66" y="80" width="104" height="136" rx="8" opacity=".7" />
+              <rect x="82" y="98" width="104" height="136" rx="8" />
+            </g>
+            <path d="M98 122h70M98 140h54M98 158h70M98 176h40" stroke-width="6" stroke-linecap="round"
+              style="stroke:var(--p7)" />
+            <path d="M98 208h16l7-18 11 32 8-14h28" fill="none" stroke-width="4" stroke-linejoin="round"
+              style="stroke:var(--p6)" />
+            <path d="M200 160h58M342 160h58" stroke-width="4" style="stroke:var(--on)" />
+            <path d="M400 128C390 84 330 78 304 112" fill="none" stroke-width="4" stroke-dasharray="2 9"
+              stroke-linecap="round" style="stroke:var(--on)" />
+            <circle cx="300" cy="160" r="42" style="fill:var(--p2)" />
+            <circle cx="442" cy="160" r="42" style="fill:var(--p2)" />
+            <g font-family="Inter,sans-serif" font-size="17" font-weight="600" text-anchor="middle"
+              style="fill:var(--on)"><text x="300" y="166">Parse</text><text x="442" y="166">Analyse</text><text x="352"
+                y="68" font-weight="500">Re-check</text></g>
+            <path d="M484 160h34" stroke-width="4" style="stroke:var(--on)" />
+            <path d="M526 160l12 12 24-26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+              style="stroke:var(--on)" />
+          </svg>
+          <div class="in">
+            <h3>Undiagnosed: multi-agent clinical document analysis</h3>
+            <p>Agents built on Gemma and MedGemma turn laboratory reports, radiology and clinical notes into structured
+              data, then look for patterns across them. A critique pass checks low-confidence results against the
+              source.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/adrinorosario/undiagnosed"
+                  aria-label="GitHub: Undiagnosed: multi-agent clinical document analysis">GitHub</a></li>
+              <li>In progress</li>
+              <li>Agents</li>
+              <li>Multimodal</li>
+              <li>Engineering</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card big">
+          <svg viewBox="0 0 600 300" aria-hidden="true">
+            <rect width="600" height="300" style="fill:var(--p10)" />
+            <path d="M0 236q90-60 190-22t200-8 210-30v124H0z" style="fill:var(--p7)" />
+            <path d="M0 268q130-44 280-12t320-26v70H0z" style="fill:var(--p6)" />
+            <rect x="222" y="34" width="156" height="282" rx="22" style="fill:var(--p2)" />
+            <rect x="232" y="46" width="136" height="260" rx="13" style="fill:var(--on)" />
+            <g style="fill:var(--p2)">
+              <ellipse cx="300" cy="150" rx="26" ry="21" />
+              <ellipse cx="264" cy="122" rx="10" ry="14" />
+              <ellipse cx="288" cy="106" rx="10" ry="15" />
+              <ellipse cx="313" cy="106" rx="10" ry="15" />
+              <ellipse cx="337" cy="122" rx="10" ry="14" />
+            </g>
+            <path d="M250 84v-20h20M350 84v-20h-20M250 170v20h20M350 170v20h-20" fill="none" stroke-width="5"
+              style="stroke:var(--p6)" />
+            <rect x="250" y="212" width="100" height="12" rx="6" style="fill:var(--p10)" />
+            <rect x="250" y="234" width="66" height="12" rx="6" style="fill:var(--p8)" />
+            <g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--on)">
+              <path d="M412 120q18 22 0 44M432 104q32 38 0 76M452 88q46 54 0 108" />
+            </g>
+          </svg>
+          <div class="in">
+            <h3>Wildlife tracking and alert system</h3>
+            <p>BioCLIP 2 runs on the phone inside a Flutter and Firebase app, so species identification works in the
+              field without a server. A sync layer handles concurrent writes on unreliable networks and keeps the app
+              fully usable offline.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/adrinorosario/wildlife_animal_tracking"
+                  aria-label="GitHub: Wildlife tracking and alert system">GitHub</a></li>
+              <li>On-device ML</li>
+              <li>Mobile</li>
+              <li>Offline-first</li>
+              <li>Engineering</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <rect width="400" height="240" style="fill:var(--p9)" />
+            <path d="M30 130h340" stroke-width="4" style="stroke:var(--p2)" />
+            <g fill="none" stroke-width="4" style="stroke:var(--p2)">
+              <path d="M58 130C58 40 184 40 184 118" />
+              <path d="M212 130C212 40 338 40 338 118" />
+            </g>
+            <g style="fill:var(--p2)">
+              <rect x="80" y="92" width="26" height="76" rx="5" />
+              <rect x="118" y="102" width="26" height="56" rx="5" />
+              <rect x="234" y="102" width="26" height="56" rx="5" />
+              <rect x="272" y="110" width="26" height="40" rx="5" />
+            </g>
+            <g stroke-width="4" style="fill:var(--on);stroke:var(--p2)">
+              <circle cx="184" cy="130" r="13" />
+              <circle cx="338" cy="130" r="13" />
+            </g>
+            <path d="M178 130h12M184 124v12M332 130h12M338 124v12" stroke-width="3" style="stroke:var(--p2)" />
+          </svg>
+          <div class="in">
+            <h3>Efficient deep learning for CIFAR-100</h3>
+            <p>Hybrid CNNs with 30–50% fewer parameters than ResNet-18 and competitive top-1 accuracy. Mapping accuracy
+              against efficiency also showed the depth at which compact models start to fail on 32×32 images.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/adrinorosario/cifar100-hybrid-architectures"
+                  aria-label="GitHub: Efficient deep learning for CIFAR-100">GitHub</a></li>
+              <li>PyTorch</li>
+              <li>Efficient models</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <rect width="400" height="240" style="fill:var(--p5)" />
+            <g opacity=".4" style="fill:var(--on)">
+              <rect x="48" y="50" width="34" height="140" rx="6" />
+              <rect x="94" y="62" width="34" height="116" rx="6" />
+              <rect x="140" y="74" width="34" height="92" rx="6" />
+              <rect x="186" y="86" width="34" height="68" rx="6" />
+            </g>
+            <path d="M228 120h30" stroke-width="4" style="stroke:var(--on)" />
+            <g transform="translate(306 120)">
+              <g style="fill:var(--p10)">
+                <ellipse id="pt" cy="-32" rx="17" ry="27" />
+                <use href="#pt" transform="rotate(72)" />
+                <use href="#pt" transform="rotate(144)" />
+                <use href="#pt" transform="rotate(216)" />
+                <use href="#pt" transform="rotate(288)" />
+              </g>
+              <circle r="15" style="fill:var(--p2)" />
+            </g>
+          </svg>
+          <div class="in">
+            <h3>Transfer learning or training from scratch?</h3>
+            <p>A frozen SqueezeNet with a new head reached 54.1% test accuracy on Oxford Flowers-102 after 10 epochs. A
+              custom CNN and a ViT-B/16 trained from scratch showed a large gap between training and validation.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/adrinorosario/scratch-or-finetune-on-small-datasets"
+                  aria-label="GitHub: Transfer learning or training from scratch">GitHub</a></li>
+              <li>Transfer learning</li>
+              <li>Vision Transformers</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <rect width="400" height="240" style="fill:var(--sky)" />
+            <g style="fill:#fff">
+              <circle cx="40" cy="40" r="2" />
+              <circle cx="92" cy="86" r="3" />
+              <circle cx="60" cy="178" r="2.5" />
+              <circle cx="130" cy="30" r="2" />
+              <circle cx="330" cy="36" r="3" />
+              <circle cx="368" cy="96" r="2" />
+              <circle cx="352" cy="190" r="3" />
+              <circle cx="290" cy="212" r="2" />
+              <circle cx="120" cy="208" r="2" />
+              <circle cx="26" cy="112" r="2" />
+            </g>
+            <path d="M72 128l4-14 4 14 14 4-14 4-4 14-4-14-14-4zM318 134l3-11 3 11 11 3-11 3-3 11-3-11-11-3z"
+              style="fill:var(--p10)" />
+            <g transform="translate(204 120) rotate(-24) scale(1 .56)" fill="none" stroke-linecap="round">
+              <circle r="82" opacity=".14" style="fill:var(--p7)" />
+              <path d="M0 0C30-30 70-10 62 34S-20 88-62 48" stroke-width="13" style="stroke:var(--p7)" />
+              <path d="M0 0C-30 30-70 10-62-34S20-88 62-48" stroke-width="13" style="stroke:var(--p7)" />
+              <circle r="19" style="fill:var(--p10)" />
+            </g>
+          </svg>
+          <div class="in">
+            <h3>Stellar and galactic object classification</h3>
+            <p>A full pipeline over more than 5 million Sloan Digital Sky Survey observations, with 96% accuracy. New
+              photometric and spectroscopic features raised F1 on galaxies, a minority class, by 12 points.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/adrinorosario/stellar-and-galactic-object-classification"
+                  aria-label="GitHub: Stellar and galactic object classification">GitHub</a></li>
+              <li>XGBoost</li>
+              <li>Data science</li>
+              <li>Pipelines</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- === 5 AWARDS ======================================================= -->
+    <section id="awards">
+      <h2 class="title">Achievements and awards</h2>
+      <div class="awards">
+        <article class="award">
+          <p class="when">Award, 2026–27</p>
+          <h3>Best Poster Presentation Award</h3>
+          <p>Research Day, School of Sciences, CHRIST University. For the preference-pair audit, among about 30 other
+            entrants from undergraduate to PhD level.</p>
+        </article>
+        <article class="award">
+          <p class="when">Scholarship, 2025–26</p>
+          <h3>Academic Merit</h3>
+          <p>For an excellent academic record. CGPA: 9.66 / 10.0 after five semesters.</p>
+        </article>
+        <article class="award">
+          <p class="when">Scholarship, 2025–26</p>
+          <h3>Extra&shy;curricular Merit, Theatre</h3>
+          <p>For excellent cultural participation.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- === 6 CONTACT ====================================================== -->
+  <section class="contact" id="contact">
+    <h2 class="label">Contact</h2>
+    <a class="mail" href="mailto:adrinorjames@gmail.com">adrinorjames@gmail.com</a>
+    <ul>
+      <li><a href="https://linkedin.com/in/adrinorosario">LinkedIn</a></li>
+      <li><a href="https://github.com/adrinorosario">GitHub</a></li>
+      <li><a href="Adrino_Rosario_CV.pdf">CV</a></li>
+    </ul>
+    <footer>© 2026 Adrino Rosario James</footer>
+  </section>
+
+  <!-- === SCRIPT ========================================================= -->
+  <script>
+    {
+      // Menu on small screens: the icon opens it. A choice, a tap outside or the Escape key closes it.
+      const menu = document.getElementById('menu'), button = menu.querySelector('button');
+      const show = open => { menu.classList.toggle('open', open); button.setAttribute('aria-expanded', open); };
+      button.onclick = () => show(!menu.classList.contains('open'));
+      document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.menu a')) show(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { show(false); button.focus(); } });
+    }
+  </script>
+  <script>
+    {
+      // Writing list: reads writings/posts.json, which build.mjs makes from the files in /writings.
+      const list = document.getElementById('posts');
+      fetch('writings/posts.json').then(r => r.ok ? r.json() : []).then(posts => {
+        for (const p of posts) {
+          const li = document.createElement('li'), a = document.createElement('a');
+          a.href = p.url; a.textContent = p.title; li.append(a);
+          list.append(li);
+        }
+        document.getElementById('no-posts').hidden = posts.length > 0;
+        const fade = () => list.classList.toggle('more', list.scrollHeight - list.scrollTop - list.clientHeight > 4);
+        list.addEventListener('scroll', fade, { passive: true }); new ResizeObserver(fade).observe(list); fade();
+      }).catch(() => { });
+    }
+  </script>
+  <script id="shared-background">
+    // Background that shifts like desert sand. Sizes are in CSS pixels, time in seconds.
+    // 1. Most sand rests.  2. Gusts cross the page and lift it in thin, winding streamers that appear, join, split and end.
+    // 3. The wind drops, then comes from another direction.  4. Ripples behind the streamers move far more slowly.
+    {
+      const controls = document.createElement('div'); controls.className = 'controls';
+      controls.innerHTML = '<button type="button" id="theme"></button><button type="button" id="motion"></button>'; document.body.append(controls);
+      const c = document.createElement('canvas'); c.className = 'bg'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+      const gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+      const SPEED = 1;                                   // 0.5 = half as fast, 2 = twice as fast
+      const frag = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 r,o;uniform float t,k,day;uniform vec4 w1,w2;   // w = wind: direction x, y, distance travelled, strength
+float h(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+// sand that one wind carries: x = streamers, y = moving grains
+vec2 blow(vec2 p,vec4 w,float seed){
+ if(w.w<.004)return vec2(0.);
+ float x=dot(p,w.xy)-w.z,y=dot(p,vec2(-w.y,w.x))+seed*517.;
+ float gust=smoothstep(.36,.68,n(vec2(x/520.+seed,y/330.+t*.012))*.65+n(vec2(x/210.,y/150.-t*.02)+seed)*.35);
+ y+=(n(vec2(x/250.+w.z/900.,y/620.+t*.02))-.5)*130.+(n(vec2(x/84.,y/210.-t*.03)+seed)-.5)*30.;         // winding
+ float a=1.-abs(n(vec2(x/300.,y/30.)+seed)*2.-1.),b=1.-abs(n(vec2(x/190.+9.,y/17.)-seed)*2.-1.);        // threads that join and split
+ float part=smoothstep(.34,.66,n(vec2(x/120.,y/44.)+seed*3.));                                           // each thread starts and ends
+ float s=(pow(a,4.)*.95+pow(b,5.)*.6)*part+.05;
+ float g=n(vec2((x-w.z*.35)*.40,y*.92)+seed)*.62+n(vec2((x-w.z*.2)*.17,y*.45)+seed*2.)*.38-.5;
+ return vec2(s,g*min(1.,.25+s*1.5))*gust*w.w;}
+void main(){
+ vec2 p=gl_FragCoord.xy/k,u=p/760.;
+ // the slow mass: deep space blue that folds into itself
+ vec2 w=vec2(fbm(u*1.05+vec2(t*.0060,-t*.0030)),fbm(u*1.05+vec2(5.2-t*.0045,t*.0050)));
+ vec2 m=u+w*1.55-o/760.*.30;
+ float b=fbm(m*1.15+3.),e=fbm(m*1.15+vec2(.05,.075)+3.);
+ // the bed: grains at rest. They change places only now and then.
+ float A=fract(t/40.),B=fract(t/40.+.5),mixr=abs(A*2.-1.);
+ vec2 q1=p-o*.02+floor(t/40.)*61.,q2=p-o*.02+floor(t/40.+.5)*61.+977.;
+ float ga=n(q1*vec2(.66,.86))*.62+n(q1*vec2(.27,.40)+7.)*.38,gb=n(q2*vec2(.66,.86))*.62+n(q2*vec2(.27,.40)+7.)*.38;
+ float g=(mix(ga,gb,mixr)-.5)/sqrt(mixr*mixr+(1.-mixr)*(1.-mixr));
+ vec2 f1=blow(p,w1,1.7),f2=blow(p,w2,5.3);float f=f1.x+f2.x,mv=f1.y+f2.y;
+ // ripples lie across the main wind, fork where they meet, and creep
+ vec2 rp=p-o*.045;float ph=dot(rp,vec2(.88,.475))/3.1+(n(rp/120.)-.5)*22.+(n(rp/33.)-.5)*3.6;
+ float rip=sin(ph)+.28*sin(2.*ph+.9);rip*=smoothstep(.40,.78,n(rp/210.+3.))*(.35+.9*n(rp/41.+8.))*(1.-min(f,1.)*.7);
+ float lift=clamp(smoothstep(.46,.74,fbm(m*1.9+w*1.4+20.))*.55+f*.95,0.,1.25);
+ g=g*(1.-min(f,1.)*.45)+mv*1.35;
+ float slope=(b-e)*3.4;
+ float tone=smoothstep(.22,.74,b);
+ vec3 col=mix(vec3(.014,.028,.080),vec3(.044,.096,.232),tone);
+ col=mix(col,vec3(.078,.145,.300),smoothstep(.56,.86,b)*.75);
+ col*=1.+slope*1.5;
+ col+=vec3(.050,.068,.112)*lift*(.30+.70*tone);
+ col*=1.+g*(.42+.75*lift);
+ col+=vec3(.46,.42,.40)*smoothstep(.27,.44,g)*(.05+.20*lift)*(.35+tone);   // grains that catch the light
+ // light mode: the same movement in pale blue sand
+ vec3 sun=mix(vec3(.690,.795,.920),vec3(.775,.858,.950),tone);
+ sun=mix(sun,vec3(.845,.905,.972),smoothstep(.52,.84,b)*.8);
+ sun*=1.+slope*vec3(.22,.16,.08);
+ sun+=vec3(.034,.030,.018)*lift;
+ sun*=1.+g*(.20+.24*lift);
+ sun-=vec3(.32,.24,.10)*smoothstep(.27,.44,-g)*(.26+.42*lift);             // darker blue grains
+ col*=1.+rip*.085;sun*=1.+rip*vec3(.026,.020,.011);
+ sun*=vec3(.955,.965,.985);sun+=vec3(.062,.046,.018)*f;
+ gl_FragColor=vec4(clamp(mix(col,sun,day),0.,1.),1.);}`;
+      let U, W, H, t = 0, last = 0, frame = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (gl) {
+        const sh = (y, q) => { const z = gl.createShader(y); gl.shaderSource(z, q); gl.compileShader(z); if (!gl.getShaderParameter(z, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(z)); return z; };
+        const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(P); gl.useProgram(P);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        U = Object.fromEntries(['r', 'o', 't', 'k', 'day', 'w1', 'w2'].map(x => [x, gl.getUniformLocation(P, x)]));
+        const light = () => document.documentElement.dataset.theme !== 'dark';
+        // Winds come one after another. Most blow from the north-east, some from the south. Between them the sand settles.
+        const EVERY = 34, LIFE = 48, rnd = x => { const v = Math.sin(x * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+        const winds = [0, 1].map(() => ({ id: -1, x: 0, y: 0, far: 0, power: 0 })), moved = [0, 0], ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+        const step = dt => {
+          t += dt;
+          winds.forEach((w, i) => {
+            const id = Math.floor((t / EVERY - i) / 2) * 2 + i, age = t - id * EVERY;
+            if (id !== w.id) { const south = id % 3 === 1, a = (south ? 1.25 : 3.64) + (rnd(id) - .5) * (id ? .7 : 0); Object.assign(w, { id, x: Math.cos(a), y: Math.sin(a), far: rnd(id + 50) * 4000 }); }
+            const gusty = .62 + .38 * Math.sin(t * .31 + id) * Math.sin(t * .127 + id * 2.1);
+            w.power = ease(age / 13) * ease((LIFE - age) / 15) * (.72 + .28 * gusty);
+            const go = 16 * gusty * (.25 + .75 * w.power) * dt; w.far += go; moved[0] += w.x * go * w.power; moved[1] += w.y * go * w.power;
+          });
+        };
+        const draw = () => { gl.uniform2f(U.o, ...moved); winds.forEach((w, i) => gl.uniform4f(U['w' + (i + 1)], w.x, w.y, w.far, w.power)); gl.uniform2f(U.r, W, H); gl.uniform1f(U.t, t); gl.uniform1f(U.k, c.width / W); gl.uniform1f(U.day, light() ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+        const size = () => { W = c.clientWidth; H = c.clientHeight; const k = Math.min(devicePixelRatio || 1, 1.5, 1920 / W); c.width = W * k; c.height = H * k; gl.viewport(0, 0, c.width, c.height); draw(); };
+        const tick = now => { frame = 0; if (paused || document.hidden) return; if (now - last > 38) { step(Math.min(.1, (now - last) / 1000) * SPEED); last = now; draw(); } frame = requestAnimationFrame(tick); };
+        const run = () => { if (!frame && !paused) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+        addEventListener('resize', size); document.addEventListener('visibilitychange', run); for (let i = 0; i < 200; i++) step(.1);              // start with a wind that already blows
+        size(); run(); const m = document.getElementById('motion'), say = () => m.textContent = paused ? 'Play background' : 'Pause background'; say(); m.onclick = () => { paused = !paused; say(); run(); };
+        addEventListener('themechange', draw);
+      } else document.getElementById('motion').remove();
+      const b = document.getElementById('theme'), root = document.documentElement, bar = document.querySelector('meta[name=theme-color]');
+      const name = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? 'Light mode' : 'Dark mode'; bar.content = dark ? '#07112c' : '#cfdef1'; };
+      name(); b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = root.dataset.theme; } catch { } name(); dispatchEvent(new Event('themechange')); };
+    }
+  </script>
+</body>
+
+</html>
